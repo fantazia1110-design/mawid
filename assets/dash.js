@@ -304,6 +304,7 @@
         const id = b.dataset.toggleSvc;
         const target = services().find((s) => (s.id || s.nameKey) === id);
         if (target) target.off = !target.off;
+        if (target && D.setServiceState) D.setServiceState(target.id || target.nameKey, { off: !!target.off });
         renderServices();
         UI.toast(target && target.off ? 'اتوقفت الخدمة ومش هتظهر للعميل' : 'اتفعّلت الخدمة وبقت متاحة للعميل', 'gold');
       })
@@ -523,6 +524,7 @@
       s.price = price;
       s.min = min;
       s.off = off;
+      if (D.setServiceState) D.setServiceState(key, { price: price, min: min, off: off, custom: s.custom || '' });
       UI.closeOverlays();
       renderServices();
       try { window.MAWID_SERVICE_PAGE && window.MAWID_SERVICE_PAGE.renderHome(); } catch (e) {}
@@ -624,13 +626,34 @@
       bell.addEventListener('click', () =>
         UI.toast(M.t('dash.kpi.today') + ': ' + todayBookings().filter((b) => b.status !== 'cancelled').length, 'gold')
       );
+    /* mobile drawer: menu button, backdrop, close, escape, and any nav tap */
     const menu = $('#menuBtn');
+    const backdrop = $('#sideBackdrop');
+    const closeSide = () => {
+      const side = $('#side');
+      if (side) side.classList.remove('is-open');
+      if (backdrop) { backdrop.classList.remove('is-open'); backdrop.hidden = true; }
+      document.body.classList.remove('side-open');
+    };
+    const openSide = () => {
+      const side = $('#side');
+      if (side) { side.style.transform = ''; side.classList.add('is-open'); }
+      if (backdrop) { backdrop.hidden = false; requestAnimationFrame(() => backdrop.classList.add('is-open')); }
+      document.body.classList.add('side-open');
+    };
     if (menu)
-      menu.addEventListener('click', () => {
+      menu.addEventListener('click', (ev) => {
+        ev.stopPropagation();
         const side = $('#side');
-        side.style.transform = '';
-        side.classList.toggle('is-open');
+        if (side && side.classList.contains('is-open')) closeSide();
+        else openSide();
       });
+    if (backdrop) backdrop.addEventListener('click', closeSide);
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSide(); });
+    document.addEventListener('click', (e) => {
+      if (window.innerWidth > 860) return;
+      if (e.target.closest && e.target.closest('[data-nav],[data-route]')) closeSide();
+    });
   }
 
   function init() {

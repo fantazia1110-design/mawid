@@ -62,6 +62,43 @@
     try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
   }
 
+  /* ---------- service state (stop / activate / edit) ----------
+     Same storage layer the bookings use: localStorage first, in-memory
+     fallback when storage is blocked. Survives refresh. */
+  const SVC_KEY = 'mawid.services.v1';
+  let svcMem = null;
+  function svcRead() {
+    try {
+      const raw = localStorage.getItem(SVC_KEY);
+      if (raw) return JSON.parse(raw) || {};
+      return svcMem || {};
+    } catch (e) { return svcMem || {}; }
+  }
+  function svcWrite(map) {
+    svcMem = map;
+    try { localStorage.setItem(SVC_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function applyServiceState() {
+    const map = svcRead();
+    SERVICES.forEach((s) => {
+      const st = map[s.id];
+      if (!st) return;
+      if (typeof st.off === 'boolean') s.off = st.off;
+      if (typeof st.price === 'number') s.price = st.price;
+      if (typeof st.min === 'number') s.min = st.min;
+      if (typeof st.custom === 'string' && st.custom) s.custom = st.custom;
+    });
+  }
+  function setServiceState(id, patch) {
+    if (!id) return;
+    const map = svcRead();
+    map[id] = Object.assign({}, map[id] || {}, patch || {});
+    svcWrite(map);
+    applyServiceState();
+    try { window.dispatchEvent(new CustomEvent('mawid:services-changed')); } catch (e) {}
+  }
+  applyServiceState();
+
   function isoDay(d) {
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
@@ -156,5 +193,6 @@
     return out;
   }
 
-  window.MAWID_DATA = { SERVICES, STAFF, SALON, depositFor, all, add, update, remove, slotsFor, ref, todayISO, isoDay, seed };
+  applyServiceState();
+  window.MAWID_DATA = { SERVICES, STAFF, SALON, depositFor, all, add, update, remove, slotsFor, ref, todayISO, isoDay, seed, setServiceState, serviceState: svcRead };
 })();

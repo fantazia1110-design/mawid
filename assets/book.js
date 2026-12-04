@@ -225,6 +225,7 @@
     if (pw) pw.style.display = dep ? '' : 'none';
     if (pol) pol.textContent = M.t('book.pay.policy', { h: D.SALON.deposit.windowHours });
     if (pay) pay.textContent = M.t('book.pay.btn');
+    syncButtons();
   }
 
   function syncButtons() {
@@ -367,13 +368,37 @@
   }
 
   let inited = false;
+  /* the one render path: every branch ends here, and here ends with
+     syncButtons() - so the continue buttons can never go stale. */
+  function refresh() {
+    /* a service stopped in the dashboard must not stay selectable here */
+    if (state.service) {
+      const pick = D.SERVICES.filter((x) => !x.off).find((x) => (x.id || x.nameKey) === state.service);
+      if (!pick) { state.service = null; }
+    }
+    renderServices();
+    renderStaff();
+    renderDates();
+    renderSlots();
+    renderStepper();
+    renderSummary();
+    syncButtons();
+  }
+
   function boot() {
+    if (!window.__mawidSvcBound) {
+      window.__mawidSvcBound = true;
+      window.addEventListener('mawid:services-changed', () => {
+        try { refresh(); } catch (e) {}
+      });
+    }
     if (window.MAWID_PENDING_SVC) {
       state.service = window.MAWID_PENDING_SVC;
       window.MAWID_PENDING_SVC = null;
     }
     if (!inited) { init(); inited = true; }
-    else { renderServices(); renderStaff(); renderDates(); renderSlots(); renderStepper(); renderSummary(); }
+    else { refresh(); }
+    syncButtons();
   }
 
   window.addEventListener('mawid:route', (e) => {
