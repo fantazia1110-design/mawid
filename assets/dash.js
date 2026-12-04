@@ -33,6 +33,15 @@
 
   const services = () => D.SERVICES.concat(extraServices);
   const team = () => D.STAFF.concat(extraStaff);
+
+  /* what a service's own deposit field says, in words */
+  const depositMeta = (s) => {
+    const d = s.deposit || { mode: 'none', value: 0 };
+    const amount = D.depositFor ? D.depositFor(s) : 0;
+    if (!amount) return 'بدون عربون';
+    if (d.mode === 'percent') return 'نسبة ' + d.value + '% (' + M.formatMoney(amount) + ')';
+    return 'مبلغ ثابت ' + M.formatMoney(amount);
+  };
   const todayBookings = () => D.all().filter((b) => b.day === D.todayISO());
 
   /* ---------- sidebar ---------- */
@@ -398,48 +407,30 @@
       cur.addEventListener('change', () => M.setCurrency(cur.value));
     }
     if (cur) cur.value = M.currency;
-    /* ---- deposit policy (off by default; global or per service; fixed or %) ---- */
-    const cfg = D.SALON.deposit;
-    const dl = $('#depositLabel');
-    if (dl) dl.textContent = cfg.mode === 'percent' ? cfg.percent + '%' : M.formatMoney(cfg.fixed);
-    const en = $('#setDeposit');
-    if (en) en.checked = !!cfg.enabled;
-    const amt = $('#setDepositAmount');
-    if (amt) amt.value = cfg.mode === 'percent' ? String(cfg.percent) : M.formatMoney(cfg.fixed).replace(/[^\d.,]/g, '');
-    const mode = $('#setDepositMode');
-    if (mode) mode.value = cfg.mode;
-    const scope = $('#setDepositScope');
-    if (scope) scope.value = cfg.scope;
+    /* ---- deposits live on each service; this screen shows them and the one
+       cancellation window that both cards on a service page read ---- */
     const win = $('#setDepositWindow');
-    if (win) win.value = String(cfg.windowHours);
-    const row = $('#depServiceRow');
-    if (row) row.style.display = cfg.scope === 'services' ? '' : 'none';
+    if (win) win.value = String((D.SALON.deposit && D.SALON.deposit.windowHours) || 24);
     const list = $('#depServiceList');
     if (list) {
-      list.innerHTML = D.SERVICES.map((s) =>
-        '<label style="display:flex;align-items:center;gap:8px;margin-top:6px"><input type="checkbox" data-dep-svc="' +
-        s.id + '"' + (cfg.services[s.id] ? ' checked' : '') + '><span class="small">' + UI.esc(M.t(s.nameKey)) + '</span></label>'
-      ).join('');
+      list.innerHTML = services().map((s) => {
+        const key = s.id || s.nameKey;
+        return '<div class="dep-row"><span class="dep-row__n">' + UI.esc(s.custom || M.t(s.nameKey || '')) + '</span>' +
+          '<span class="dep-row__v num">' + depositMeta(s) + '</span>' +
+          '<button class="btn btn--quiet btn--xs" data-edit-svc="' + UI.esc(key) + '">تعديل</button></div>';
+      }).join('');
+      if (!list.dataset.bound) {
+        list.dataset.bound = '1';
+        list.addEventListener('click', (e) => {
+          const b = e.target.closest && e.target.closest('[data-edit-svc]');
+          if (b) editServiceModal(b.dataset.editSvc);
+        });
+      }
     }
-    const save = () => { renderSettings(); UI.toast(M.t('dash.toast.saved')); };
-    if (en && !en.dataset.bound) { en.dataset.bound = '1'; en.addEventListener('change', () => { cfg.enabled = en.checked; save(); }); }
-    if (mode && !mode.dataset.bound) { mode.dataset.bound = '1'; mode.addEventListener('change', () => { cfg.mode = mode.value; save(); }); }
-    if (scope && !scope.dataset.bound) { scope.dataset.bound = '1'; scope.addEventListener('change', () => { cfg.scope = scope.value; save(); }); }
-    if (win && !win.dataset.bound) { win.dataset.bound = '1'; win.addEventListener('change', () => { cfg.windowHours = Math.max(0, parseInt(win.value, 10) || 0); save(); }); }
-    if (amt && !amt.dataset.bound) {
-      amt.dataset.bound = '1';
-      amt.addEventListener('change', () => {
-        const v = parseFloat(String(amt.value).replace(/[^\d.]/g, '')) || 0;
-        if (cfg.mode === 'percent') cfg.percent = Math.min(100, v); else cfg.fixed = v;
-        save();
-      });
-    }
-    if (list && !list.dataset.bound) {
-      list.dataset.bound = '1';
-      list.addEventListener('change', (e) => {
-        const id = e.target && e.target.getAttribute('data-dep-svc');
-        if (!id) return;
-        if (e.target.checked) cfg.services[id] = true; else delete cfg.services[id];
+    if (win && !win.dataset.bound) {
+      win.dataset.bound = '1';
+      win.addEventListener('change', () => {
+        D.SALON.deposit.windowHours = Math.max(0, parseInt(win.value, 10) || 0);
         UI.toast(M.t('dash.toast.saved'));
       });
     }
@@ -498,6 +489,7 @@
   function editServiceModal(key) {
     const s = services().find((x) => (x.id || x.nameKey) === key);
     if (!s) return;
+    const dep = Object.assign({ mode: 'none', value: 0 }, s.deposit || {});
     UI.openModal(
       '<div class="modal__head"><h3 class="h3">تعديل الخدمة</h3>' +
       '<button class="icon-btn" data-close style="width:36px;height:36px">' + icon('x') + '</button></div>' +
@@ -511,20 +503,46 @@
       '<div class="field"><label class="label">الحالة</label>' +
       '<select class="select" id="esState"><option value="on"' + (s.off ? '' : ' selected') + '>مفعّلة - تظهر للعميل</option>' +
       '<option value="off"' + (s.off ? ' selected' : '') + '>موقوفة - متظهرش للعميل</option></select></div>' +
+      '<div class="field"><label class="label">العربون</label>' +
+      '<div class="row gap-12">' +
+      '<select class="select" id="esDepMode" style="flex:1">' +
+      '<option value="none"' + (dep.mode === 'none' ? ' selected' : '') + '>بدون عربون</option>' +
+      '<option value="fixed"' + (dep.mode === 'fixed' ? ' selected' : '') + '>مبلغ ثابت (' + M.currency + ')</option>' +
+      '<option value="percent"' + (dep.mode === 'percent' ? ' selected' : '') + '>نسبة من السعر (%)</option>' +
+      '</select>' +
+      '<input class="input num" id="esDepVal" dir="ltr" style="max-width:110px" value="' + dep.value + '">' +
+      '</div><div class="set-row__d num" id="esDepHint"></div></div>' +
       '<button class="btn btn--primary btn--block" id="esSave">' + M.t('common.save') + '</button></div>'
     );
     const md = $('#modal');
     md.querySelector('[data-close]').addEventListener('click', UI.closeOverlays);
+    /* the deposit hint recalculates as the amount or the price changes */
+    const depHint = () => {
+      const mode = md.querySelector('#esDepMode').value;
+      const value = parseFloat(String(md.querySelector('#esDepVal').value).replace(/[^\d.]/g, '')) || 0;
+      const price = parseFloat(String(md.querySelector('#esPrice').value).replace(/[^\d.]/g, '')) || 0;
+      const amount = mode === 'fixed' ? value : mode === 'percent' ? Math.round(price * Math.min(100, value) / 100 * 1000) / 1000 : 0;
+      const hint = md.querySelector('#esDepHint');
+      if (hint) hint.textContent = amount ? 'العميل بيدفع ' + M.formatMoney(amount) + ' وقت الحجز، ويتخصم من سعر الخدمة.' : 'مفيش دفع وقت الحجز، العميل بيدفع في الصالون.';
+    };
+    ['#esDepMode', '#esDepVal', '#esPrice'].forEach((sel) => {
+      const el = md.querySelector(sel);
+      if (el) { el.addEventListener('input', depHint); el.addEventListener('change', depHint); }
+    });
+    depHint();
     md.querySelector('#esSave').addEventListener('click', () => {
       const name = md.querySelector('#esName').value.trim();
       const price = parseFloat(String(md.querySelector('#esPrice').value).replace(/[^\d.]/g, '')) || 0;
       const min = parseInt(md.querySelector('#esMin').value, 10) || s.min;
       const off = md.querySelector('#esState').value === 'off';
+      const depMode = md.querySelector('#esDepMode').value;
+      const depValue = Math.max(0, parseFloat(String(md.querySelector('#esDepVal').value).replace(/[^\d.]/g, '')) || 0);
       if (name && name !== M.t(s.nameKey || '')) s.custom = name;
       s.price = price;
       s.min = min;
       s.off = off;
-      if (D.setServiceState) D.setServiceState(key, { price: price, min: min, off: off, custom: s.custom || '' });
+      s.deposit = { mode: depMode, value: depMode === 'none' ? 0 : depValue };
+      if (D.setServiceState) D.setServiceState(key, { price: price, min: min, off: off, custom: s.custom || '', deposit: s.deposit });
       UI.closeOverlays();
       renderServices();
       try { window.MAWID_SERVICE_PAGE && window.MAWID_SERVICE_PAGE.renderHome(); } catch (e) {}

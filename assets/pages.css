@@ -571,3 +571,41 @@
   .svc-page__grid{grid-template-columns:minmax(0,1fr)}
   .svc-page__facts{grid-template-columns:1fr}
 }
+
+/* ============ service page: staff, «قبل ما تيجي», sticky booking ============ */
+.svc-staff{display:grid;grid-template-columns:1fr;gap:10px}
+.svc-staff__card{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;
+  border:1px solid var(--line-2);background:var(--grad-surface);min-width:0}
+.svc-staff__av{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;
+  background:var(--tint-1);border:1px solid var(--line-2);color:var(--gold-1);font-weight:700;font-size:.95rem}
+.svc-staff__b{display:grid;gap:2px;min-width:0}
+.svc-staff__n{font-size:.9rem;font-weight:600;line-height:1.3}
+.svc-staff__r{font-size:.76rem;color:var(--text-2);line-height:1.5}
+.svc-staff__rate{color:var(--gold-2);font-weight:600}
+.svc-staff__star{font-size:.72rem}
+.svc-staff__c{color:var(--muted);font-weight:400}
+.svc-staff__st{margin-inline-start:auto;flex:none;font-size:.7rem;padding:4px 8px;border-radius:999px;
+  border:1px solid var(--line-2);color:var(--text-2)}
+.svc-staff__st.is-free{color:var(--ok);border-color:var(--ok)}
+.svc-note__list{margin:0;padding-inline-start:18px;display:grid;gap:8px;
+  font-size:.88rem;line-height:1.8;color:var(--text-2)}
+.svc-hours{display:grid;gap:6px;padding:14px;border-radius:16px;border:1px solid var(--line-2);background:var(--grad-surface)}
+.svc-hours__row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.82rem}
+.svc-hours__row span{color:var(--muted)}
+.svc-hours__row b{font-weight:600}
+/* the booking card stays in view while the main column carries the page height */
+@media (min-width:861px){
+  .svc-page__side{position:sticky;top:calc(var(--nav-h) + 18px)}
+}
+/* on a phone the primary action follows the thumb, not the page order */
+@media (max-width:720px){
+  .svc-page{padding-bottom:150px}
+  #svcPage .svc-page__side .svc-page__cta{position:fixed;inset-inline:0;inset-block-end:0;z-index:60;
+    border-radius:18px 18px 0 0;border-width:1px 0 0;box-shadow:0 -14px 34px rgba(0,0,0,.6);
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+  #svcPage .svc-page__hint{display:none}
+}
+/* deposits, one row per service, on the settings screen */
+.dep-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dep-row__n{flex:1;min-width:0;font-size:.84rem}
+.dep-row__v{font-size:.78rem;color:var(--text-2);white-space:nowrap}

@@ -115,7 +115,7 @@
         <div class="hero__meta">
           <span><b class="num" data-price-month></b> <span data-i18n="landing.pricing.per">شهرياً</span></span>
           <span class="sep"></span>
-          <span data-i18n="landing.hero.m1">تجربة ١٤ يوم</span>
+          <span data-i18n="landing.hero.m1">تجربة 14 يوم</span>
           <span class="sep"></span>
           <span data-i18n="landing.hero.m2">بلا عقود ولا رسوم إعداد</span>
           <span class="sep"></span>
@@ -141,7 +141,7 @@
                 <span class="mini-svc__ico"><svg><use href="#i-scissors"/></svg></span>
                 <span>
                   <span class="mini-svc__name" data-i18n="landing.phone.svc1">قص وتصفيف</span>
-                  <span class="mini-svc__meta" style="display:block" data-i18n="landing.phone.svc1meta">٤٥ دقيقة · يوسف</span>
+                  <span class="mini-svc__meta" style="display:block" data-i18n="landing.phone.svc1meta">45 دقيقة · يوسف</span>
                 </span>
                 <span class="mini-svc__price num" data-hero-price>6.500 د.ك</span>
               </div>
@@ -276,7 +276,7 @@
       <div class="wrap">
         <div class="section__head">
           <h2 class="section__t" data-i18n="book.svc.title">اختار الخدمة</h2>
-          <p class="section__d" data-i18n="book.svc.sub">كل خدمة بسعرها ومدتها، والحجز في ٣ خطوات.</p>
+          <p class="section__d" data-i18n="book.svc.sub">كل خدمة بسعرها ومدتها، والحجز في 3 خطوات.</p>
         </div>
         <div class="svc-grid" id="homeServices"></div>
       </div>
@@ -294,7 +294,7 @@
         <div class="price-card__head">
           <div>
             <div class="row gap-8" style="margin-bottom:12px">
-              <span class="badge-live"><span class="pulse"></span><span data-i18n="landing.hero.m1">تجربة ١٤ يوم</span></span>
+              <span class="badge-live"><span class="pulse"></span><span data-i18n="landing.hero.m1">تجربة 14 يوم</span></span>
             </div>
             <div class="price-amount">
               <span class="val num" data-price-main>8.000</span>
@@ -309,7 +309,7 @@
           </div>
         </div>
         <ul class="price-list" id="priceList"></ul>
-        <a class="btn btn--primary btn--block btn--lg" data-route="#/book" data-i18n="landing.pricing.cta">ابدأ ١٤ يوم مجاناً</a>
+        <a class="btn btn--primary btn--block btn--lg" data-route="#/book" data-i18n="landing.pricing.cta">ابدأ 14 يوم مجاناً</a>
         <p class="tiny muted" style="text-align:center;margin-top:12px" id="cycleHint"></p>
       </div>
       <div class="price-side">
@@ -630,7 +630,7 @@
           <div class="panel">
             <div class="panel__head">
               <div>
-                <div class="panel__t" data-i18n="dash.chart.title">الإيراد آخر ٧ أيام</div>
+                <div class="panel__t" data-i18n="dash.chart.title">الإيراد آخر 7 أيام</div>
                 <div class="panel__s" data-i18n="dash.chart.sub">بالعملة المختارة</div>
               </div>
               <span class="chip chip--gold num" id="chartTotal"></span>
@@ -770,10 +770,12 @@
             <hr class="divider">
             <div class="set-row">
               <div>
-                <div class="set-row__t" data-i18n="dash.settings.deposit">العربون</div>
-                <div class="set-row__d" data-i18n="dash.settings.deposit_d"></div>
+                <div class="set-row__t">العربون</div>
+                <div class="set-row__d">كل خدمة ليها عربونها: بدون، مبلغ ثابت، أو نسبة من السعر. بيتعدل من «تعديل» جنب كل خدمة.</div>
               </div>
-              <label class="switch"><input type="checkbox" id="setDeposit" checked><span class="track"></span></label>
+            </div>
+            <div class="set-row">
+              <div style="flex:1"><div id="depServiceList"></div></div>
             </div>
             <div class="set-row">
               <div>
@@ -781,33 +783,6 @@
                 <div class="set-row__d" data-i18n="dash.settings.reminder_d"></div>
               </div>
               <label class="switch"><input type="checkbox" id="setReminder" checked><span class="track"></span></label>
-            </div>
-            <div class="set-row">
-              <div>
-                <div class="set-row__t" data-i18n="dash.settings.deposit_amount">قيمة العربون</div>
-                <div class="set-row__d num" id="depositLabel"></div>
-              </div>
-              <input class="input num" id="setDepositAmount" style="max-width:120px" value="2.000">
-            </div>
-            <div class="set-row">
-              <div><div class="set-row__t" data-i18n="dash.settings.deposit_mode"></div></div>
-              <select class="select" id="setDepositMode" style="max-width:190px">
-                <option value="fixed" data-i18n="dash.settings.mode_fixed"></option>
-                <option value="percent" data-i18n="dash.settings.mode_percent"></option>
-              </select>
-            </div>
-            <div class="set-row">
-              <div><div class="set-row__t" data-i18n="dash.settings.scope"></div></div>
-              <select class="select" id="setDepositScope" style="max-width:190px">
-                <option value="global" data-i18n="dash.settings.scope_global"></option>
-                <option value="services" data-i18n="dash.settings.scope_services"></option>
-              </select>
-            </div>
-            <div class="set-row" id="depServiceRow" style="display:none">
-              <div>
-                <div class="set-row__t" data-i18n="dash.settings.scope_services"></div>
-                <div class="set-row__d" id="depServiceList"></div>
-              </div>
             </div>
             <div class="set-row">
               <div><div class="set-row__t" data-i18n="dash.settings.window"></div></div>

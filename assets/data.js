@@ -5,20 +5,25 @@
    live in the database, not in the browser.
    ============================================================ */
 (function () {
+  /* deposit is ONE field per service: { mode: 'none' | 'fixed' | 'percent', value }
+     - none    -> no money up front, the customer pays in the salon
+     - fixed   -> value is an amount in the base currency
+     - percent -> value is a share of this service's price
+     Everything that talks about money on a service page reads this field. */
   const SERVICES = [
-    { id: 'cut',    nameKey: 'svcName.cut',    price: 6.5,  min: 45, icon: 'scissors' },
-    { id: 'beard',  nameKey: 'svcName.beard',  price: 3.0,  min: 25, icon: 'razor' },
-    { id: 'skin',   nameKey: 'svcName.skin',   price: 12.0, min: 60, icon: 'spa' },
-    { id: 'color',  nameKey: 'svcName.color',  price: 18.0, min: 90, icon: 'color' },
-    { id: 'massage',nameKey: 'svcName.massage',price: 5.0,  min: 30, icon: 'hands' },
-    { id: 'pedi',   nameKey: 'svcName.pedi',   price: 7.5,  min: 45, icon: 'foot' }
+    { id: 'cut',    nameKey: 'svcName.cut',    price: 6.5,  min: 45, icon: 'scissors', deposit: { mode: 'none', value: 0 } },
+    { id: 'beard',  nameKey: 'svcName.beard',  price: 3.0,  min: 25, icon: 'razor',    deposit: { mode: 'none', value: 0 } },
+    { id: 'skin',   nameKey: 'svcName.skin',   price: 12.0, min: 60, icon: 'spa',      deposit: { mode: 'none', value: 0 } },
+    { id: 'color',  nameKey: 'svcName.color',  price: 18.0, min: 90, icon: 'color',    deposit: { mode: 'none', value: 0 } },
+    { id: 'massage',nameKey: 'svcName.massage',price: 5.0,  min: 30, icon: 'hands',    deposit: { mode: 'none', value: 0 } },
+    { id: 'pedi',   nameKey: 'svcName.pedi',   price: 7.5,  min: 45, icon: 'foot',     deposit: { mode: 'none', value: 0 } }
   ];
 
   const STAFF = [
-    { id: 'yousef', name: 'يوسف',  roleKey: 'role.barber', services: ['cut', 'beard'], hue: 38, free: true },
-    { id: 'mariam', name: 'مريم',  roleKey: 'role.skin',   services: ['skin', 'massage'], hue: 330, free: true },
-    { id: 'ali',    name: 'علي',   roleKey: 'role.color',  services: ['cut', 'color'], hue: 200, free: false },
-    { id: 'noor',   name: 'نور',   roleKey: 'role.nails',  services: ['pedi'], hue: 160, free: true }
+    { id: 'yousef', name: 'يوسف',  roleKey: 'role.barber', services: ['cut', 'beard'], hue: 38, free: true, rating: 4.9, reviews: 214 },
+    { id: 'mariam', name: 'مريم',  roleKey: 'role.skin',   services: ['skin', 'massage'], hue: 330, free: true, rating: 4.8, reviews: 168 },
+    { id: 'ali',    name: 'علي',   roleKey: 'role.color',  services: ['cut', 'color'], hue: 200, free: false, rating: 4.7, reviews: 96 },
+    { id: 'noor',   name: 'نور',   roleKey: 'role.nails',  services: ['pedi'], hue: 160, free: true, rating: 5.0, reviews: 73 }
   ];
 
   const SALON = {
@@ -27,23 +32,27 @@
     phone: '+96550001234',
     open: '10:00',
     close: '22:00',
-    /* Deposit policy (Hossam's decision): OFF by default - a booking
-       completes with no payment at all. The salon can switch it on globally
-       or for chosen services, as a fixed amount (KWD base) or a % of the
-       service price. Taking the money itself is a placeholder: no gateway,
-       no KNet; the route is built to be swapped. */
-    deposit: { enabled: false, mode: 'fixed', fixed: 2.0, percent: 20, scope: 'global', services: {}, windowHours: 24 },
-    get depositBase() { return this.deposit.fixed; },
-    set depositBase(v) { this.deposit.fixed = v; }
+    /* The deposit itself lives on each service row (see SERVICES above).
+       What stays here is the one cancellation window both cards read, so
+       changing it moves the deposit card and the cancellation card together. */
+    deposit: { windowHours: 24 }
   };
 
-  /* deposit due for one service, in base currency */
+  /* deposit due for one service, in base currency, from that service's own field */
   function depositFor(svc) {
-    const c = SALON.deposit;
-    if (!svc || !c.enabled) return 0;
-    if (c.scope === 'services' && !c.services[svc.id]) return 0;
-    const raw = c.mode === 'percent' ? (svc.price * c.percent) / 100 : c.fixed;
-    return Math.max(0, Math.round(raw * 1000) / 1000);
+    if (!svc) return 0;
+    const d = svc.deposit || {};
+    const mode = d.mode || 'none';
+    const value = Number(d.value) || 0;
+    if (mode === 'fixed') return Math.max(0, Math.round(value * 1000) / 1000);
+    if (mode === 'percent') return Math.max(0, Math.round(((Number(svc.price) || 0) * Math.min(100, Math.max(0, value)) / 100) * 1000) / 1000);
+    return 0;
+  }
+
+  /* what the deposit field says, for screens that describe it in words */
+  function depositInfo(svc) {
+    const d = (svc && svc.deposit) || { mode: 'none', value: 0 };
+    return { mode: d.mode || 'none', value: Number(d.value) || 0, amount: depositFor(svc) };
   }
 
   /* ---------- storage ---------- */
@@ -87,6 +96,11 @@
       if (typeof st.price === 'number') s.price = st.price;
       if (typeof st.min === 'number') s.min = st.min;
       if (typeof st.custom === 'string' && st.custom) s.custom = st.custom;
+      if (st.deposit && typeof st.deposit === 'object') {
+        const mode = ['none', 'fixed', 'percent'].indexOf(st.deposit.mode) >= 0 ? st.deposit.mode : 'none';
+        const value = Math.max(0, Number(st.deposit.value) || 0);
+        s.deposit = { mode: mode, value: value };
+      }
     });
   }
   function setServiceState(id, patch) {
@@ -194,5 +208,5 @@
   }
 
   applyServiceState();
-  window.MAWID_DATA = { SERVICES, STAFF, SALON, depositFor, all, add, update, remove, slotsFor, ref, todayISO, isoDay, seed, setServiceState, serviceState: svcRead };
+  window.MAWID_DATA = { SERVICES, STAFF, SALON, depositFor, depositInfo, all, add, update, remove, slotsFor, ref, todayISO, isoDay, seed, setServiceState, serviceState: svcRead };
 })();
