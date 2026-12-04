@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مَوعِد — نظام حجز للصالونات والباربر شوب والسبا</title>
+<meta name="description" content="مَوعِد: نظام حجز عربي للصالونات والباربر شوب والسبا في الكويت والسعودية. حجز على واتساب، عربون، تقويم لكل فني، وتقارير إيراد.">
+<meta name="theme-color" content="#06070A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23D9B36C'/%3E%3Cpath d='M20 46V22l12 12 12-12v24' fill='none' stroke='%231A1206' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
+<div class="ambient"></div>
+<div class="grain"></div>
+
+<!-- ============ icon sprite ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></symbol>
+    <symbol id="i-razor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l7-7M14 4l6 6-3 3-6-6z"/><path d="M11 13l-4 4"/></symbol>
+    <symbol id="i-spa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6 3-9 9-9 0 6-3 9-9 9z"/><path d="M12 21c0-6-3-9-9-9 0 6 3 9 9 9z"/><path d="M12 21c0-7 2-11 6-14"/></symbol>
+    <symbol id="i-color" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 11-12 0c0-4.5 6-11 6-11z"/></symbol>
+    <symbol id="i-hands" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></symbol>
+    <symbol id="i-foot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21c-2.2 0-4-1.8-4-4 0-1.3.6-2.3 1.2-3.4.6-1.2 1-2.3 1-3.6C7.2 7.3 8.4 3 12 3s4.4 4 4.4 6.5c0 1.6-.3 2.9-.9 4.2-.6 1.4-1.1 2.3-1.1 3.8 0 1.4-.2 3.5-2.4 3.5H9z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><path d="M16.5 5.3a3.4 3.4 0 010 6.4M18 20c0-2.3-.7-4.2-1.9-5.6 3 .3 5.4 2.7 5.4 5.6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 10-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.5 20a2 2 0 003 0"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.4 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2A10 10 0 002.9 16.6L1.5 22.5l6-1.6A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.5.9.9-3.4-.2-.3a8.2 8.2 0 1111.7 4.1 8.1 8.1 0 01-4.3 1.2z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.6 5.4L19 9l-5.4 1.6L12 16l-1.6-5.4L5 9l5.4-1.6zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a2 2 0 01-2 2h-4v-6h-4v6H6a2 2 0 01-2-2z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0012.5 3H5.5A2.5 2.5 0 003 5.5v7A2.5 2.5 0 005.5 15"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 13a4 4 0 006 .5l2.5-2.5a4 4 0 10-5.7-5.7L11 7"/><path d="M14 11a4 4 0 00-6-.5L5.5 13a4 4 0 105.7 5.7L13 17"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.1"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h2.6l1.6 4-2 1.4a12 12 0 006.9 6.9l1.4-2 4 1.6v2.6A2.5 2.5 0 0118 20C10.3 20 4 13.7 4 6a2.5 2.5 0 012.5-3z"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+
+<!-- ==================== LANDING ==================== -->
+<div id="view-landing">
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a data-route="#/" class="brand" aria-label="Mawid">
+      <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V6l7 7 7-7v13"/></svg></span>
+      <span>
+        <span class="display" data-i18n="brand.name">مَوعِد</span>
+        <span class="brand__latin" style="display:block;line-height:1">MAWID</span>
+      </span>
+    </a>
+    <nav class="nav__links">
+      <a class="nav__link" data-scroll="features" data-i18n="nav.features">المزايا</a>
+      <a class="nav__link" data-scroll="how" data-i18n="nav.how">كيف يشتغل</a>
+      <a class="nav__link" data-scroll="pricing" data-i18n="nav.pricing">الأسعار</a>
+      <a class="nav__link" data-scroll="faq" data-i18n="nav.faq">الأسئلة</a>
+    </nav>
+    <div class="nav__actions">
+      <div class="picker" data-picker="lang">
+        <button class="picker__btn" type="button" aria-haspopup="listbox">
+          <svg class="globe"><use href="#i-globe"/></svg>
+          <span data-picker-label>العربية</span>
+          <svg class="caret"><use href="#i-chev"/></svg>
+        </button>
+        <div class="picker__menu" role="listbox" data-picker-menu></div>
+      </div>
+      <div class="picker" data-picker="currency">
+        <button class="picker__btn" type="button" aria-haspopup="listbox">
+          <span data-picker-label>KWD</span>
+          <svg class="caret"><use href="#i-chev"/></svg>
+        </button>
+        <div class="picker__menu" role="listbox" data-picker-menu style="min-width:180px"></div>
+      </div>
+      <a class="btn btn--primary btn--sm" data-route="#/book" data-i18n="nav.book">احجز موعد</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <span class="badge-live"><span class="pulse"></span><span data-i18n="landing.hero.badge">نظام حجز للصالونات والباربر شوب والسبا</span></span>
+        <h1 class="h1">
+          <span class="line"><span data-i18n="landing.hero.h1a">مواعيد صالونك</span></span>
+          <span class="line"><span class="gold-text" data-i18n="landing.hero.h1b">تحجز نفسها.</span></span>
+        </h1>
+        <p class="lede hero__lede" data-i18n="landing.hero.lede"></p>
+        <div class="hero__cta">
+          <a class="btn btn--primary btn--lg" data-route="#/book">
+            <span data-i18n="landing.hero.cta1">جرّب الحجز كعميل</span>
+            <svg style="transform:scaleX(-1)"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="btn btn--ghost btn--lg" data-route="#/dashboard" data-i18n="landing.hero.cta2">شوف لوحة الصالون</a>
+        </div>
+        <div class="hero__meta">
+          <span><b class="num" data-price-month></b> <span data-i18n="landing.pricing.per">شهرياً</span></span>
+          <span class="sep"></span>
+          <span data-i18n="landing.hero.m1">تجربة ١٤ يوم</span>
+          <span class="sep"></span>
+          <span data-i18n="landing.hero.m2">بلا عقود ولا رسوم إعداد</span>
+          <span class="sep"></span>
+          <span data-i18n="landing.hero.m3">عربي RTL بالكامل</span>
+        </div>
+      </div>
+
+      <div class="hero__art">
+        <div class="hero__halo"></div>
+        <div class="hero__ring"></div>
+        <div class="hero__ring"></div>
+
+        <div class="phone" id="heroPhone">
+          <div class="phone__notch"></div>
+          <div class="phone__screen">
+            <div class="phone__status"><span class="num">9:41</span><span data-i18n="landing.phone.today">الليلة</span></div>
+            <div class="phone__body">
+              <div>
+                <div class="phone__title" data-i18n="landing.phone.title">صالون لَمْسة</div>
+                <div class="phone__sub" data-i18n="landing.phone.sub">فرع السالمية · مفتوح الآن</div>
+              </div>
+              <div class="mini-svc">
+                <span class="mini-svc__ico"><svg><use href="#i-scissors"/></svg></span>
+                <span>
+                  <span class="mini-svc__name" data-i18n="landing.phone.svc1">قص وتصفيف</span>
+                  <span class="mini-svc__meta" style="display:block" data-i18n="landing.phone.svc1meta">٤٥ دقيقة · يوسف</span>
+                </span>
+                <span class="mini-svc__price num" data-hero-price>6.500 د.ك</span>
+              </div>
+              <div class="mini-slot-grid" id="heroSlots"></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;border:1px dashed rgba(217,179,108,.3);background:rgba(217,179,108,.05)">
+                <span style="font-size:.6rem;color:var(--muted)" data-i18n="book.sum.deposit">العربون</span>
+                <span class="num" style="font-size:.66rem;font-weight:700;color:var(--gold-1)" data-hero-deposit>بدون دفع</span>
+              </div>
+              <div class="phone__cta" data-i18n="landing.phone.cta">أكّد الموعد</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="float-card float-card--wa">
+          <div class="float-card__row">
+            <span class="float-card__ico" style="background:rgba(37,211,102,.16);color:#4ADE80"><svg><use href="#i-whatsapp"/></svg></span>
+            <span>
+              <span class="float-card__t" data-i18n="landing.float.wa_t">تأكيد على واتساب</span>
+              <span class="float-card__s" style="display:block" data-i18n="landing.float.wa_s">وصل للعميل الآن</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="float-card float-card--pay">
+          <div class="float-card__row">
+            <span class="float-card__ico" style="background:rgba(217,179,108,.16);color:var(--gold-2)"><svg><use href="#i-wallet"/></svg></span>
+            <span>
+              <span class="float-card__t" data-i18n="landing.float.pay_t">عربون محصّل</span>
+              <span class="float-card__s" style="display:block" data-i18n="landing.float.pay_s">يتخصم من قيمة الخدمة</span>
+            </span>
+          </div>
+          <div class="float-card__bar"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee__track" id="marqueeTrack"></div>
+</div>
+
+<!-- features -->
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow" data-i18n="landing.features.eyebrow">كل اللي تحتاجه</span>
+      <h2 class="h2" data-i18n="landing.features.title"></h2>
+      <p class="lede" data-i18n="landing.features.lede"></p>
+    </div>
+    <div class="bento" id="bentoGrid"></div>
+  </div>
+</section>
+
+<!-- how -->
+<section class="section" id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow" data-i18n="landing.how.eyebrow">كيف يشتغل</span>
+      <h2 class="h2" data-i18n="landing.how.title"></h2>
+    </div>
+    <div class="steps" id="stepsGrid"></div>
+  </div>
+</section>
+
+<!-- demo -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow" data-i18n="landing.demo.eyebrow">شوفه بنفسك</span>
+      <h2 class="h2" data-i18n="landing.demo.title"></h2>
+      <p class="lede" data-i18n="landing.demo.lede"></p>
+    </div>
+    <div class="price-grid">
+      <a class="card card--pad spot tilt" data-route="#/book" data-reveal style="display:block;text-decoration:none">
+        <div class="row between" style="margin-bottom:20px">
+          <span class="chip chip--gold"><svg style="width:14px;height:14px"><use href="#i-calendar"/></svg><span data-i18n="landing.demo.book_t">صفحة الحجز</span></span>
+          <span class="icon-btn" style="width:38px;height:38px"><svg><use href="#i-arrow"/></svg></span>
+        </div>
+        <div style="border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#080A0E;padding:16px;display:grid;gap:10px">
+          <div class="row gap-8">
+            <span style="height:8px;width:38%;border-radius:6px;background:rgba(217,179,108,.5)"></span>
+            <span style="height:8px;width:16%;border-radius:6px;background:rgba(255,255,255,.12)"></span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div style="height:52px;border-radius:12px;border:1px solid rgba(217,179,108,.5);background:rgba(217,179,108,.12)"></div>
+            <div style="height:52px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)"></div>
+            <div style="height:52px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)"></div>
+            <div style="height:52px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
+            <div style="height:34px;border-radius:9px;background:rgba(255,255,255,.05)"></div>
+            <div style="height:34px;border-radius:9px;background:rgba(217,179,108,.45)"></div>
+            <div style="height:34px;border-radius:9px;background:rgba(255,255,255,.05)"></div>
+            <div style="height:34px;border-radius:9px;background:rgba(255,255,255,.05)"></div>
+          </div>
+        </div>
+        <p class="small muted" style="margin-top:16px" data-i18n="landing.demo.book_d"></p>
+      </a>
+
+      <a class="card card--pad spot tilt" data-route="#/dashboard" data-reveal style="display:block;text-decoration:none">
+        <div class="row between" style="margin-bottom:20px">
+          <span class="chip chip--gold"><svg style="width:14px;height:14px"><use href="#i-grid"/></svg><span data-i18n="landing.demo.dash_t">لوحة الصالون</span></span>
+          <span class="icon-btn" style="width:38px;height:38px"><svg><use href="#i-arrow"/></svg></span>
+        </div>
+        <div style="border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#080A0E;padding:16px;display:grid;grid-template-columns:52px 1fr;gap:10px">
+          <div style="display:grid;gap:6px;align-content:start">
+            <div style="height:34px;border-radius:9px;background:rgba(217,179,108,.25)"></div>
+            <div style="height:34px;border-radius:9px;background:rgba(255,255,255,.05)"></div>
+            <div style="height:34px;border-radius:9px;background:rgba(255,255,255,.05)"></div>
+            <div style="height:34px;border-radius:9px;background:rgba(255,255,255,.05)"></div>
+          </div>
+          <div style="display:grid;gap:8px">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+              <div style="height:40px;border-radius:10px;background:rgba(255,255,255,.05)"></div>
+              <div style="height:40px;border-radius:10px;background:rgba(255,255,255,.05)"></div>
+              <div style="height:40px;border-radius:10px;background:rgba(217,179,108,.2)"></div>
+            </div>
+            <div style="height:96px;border-radius:12px;border:1px solid var(--line);background:
+              linear-gradient(180deg,rgba(217,179,108,.06),transparent),
+              repeating-linear-gradient(to right,rgba(255,255,255,.06) 0 1px,transparent 1px 18px)"></div>
+          </div>
+        </div>
+        <p class="small muted" style="margin-top:16px" data-i18n="landing.demo.dash_d"></p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- pricing -->
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow" data-i18n="landing.pricing.eyebrow">السعر</span>
+      <h2 class="h2" data-i18n="landing.pricing.title"></h2>
+      <p class="lede" data-i18n="landing.pricing.lede"></p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card" data-reveal="scale">
+        <div class="price-card__head">
+          <div>
+            <div class="row gap-8" style="margin-bottom:12px">
+              <span class="badge-live"><span class="pulse"></span><span data-i18n="landing.hero.m1">تجربة ١٤ يوم</span></span>
+            </div>
+            <div class="price-amount">
+              <span class="val num" data-price-main>8.000</span>
+              <span class="unit" data-currency-symbol>د.ك</span>
+              <span class="unit" data-i18n="landing.pricing.per">شهرياً</span>
+            </div>
+            <p class="price-note" data-i18n="landing.pricing.vat">الأسعار لا تشمل ضريبة القيمة المضافة</p>
+          </div>
+          <div class="toggle-pill" id="cycleToggle">
+            <button type="button" class="is-on" data-cycle="monthly" data-i18n="landing.pricing.monthly">شهري</button>
+            <button type="button" data-cycle="yearly" data-i18n="landing.pricing.yearly">سنوي</button>
+          </div>
+        </div>
+        <ul class="price-list" id="priceList"></ul>
+        <a class="btn btn--primary btn--block btn--lg" data-route="#/book" data-i18n="landing.pricing.cta">ابدأ ١٤ يوم مجاناً</a>
+        <p class="tiny muted" style="text-align:center;margin-top:12px" id="cycleHint"></p>
+      </div>
+      <div class="price-side">
+        <div class="card spot" data-reveal>
+          <span class="side-ico"><svg><use href="#i-check"/></svg></span>
+          <h4 class="h4" data-i18n="landing.pricing.side1t"></h4>
+          <p class="small muted" data-i18n="landing.pricing.side1d"></p>
+        </div>
+        <div class="card spot" data-reveal>
+          <span class="side-ico"><svg><use href="#i-shield"/></svg></span>
+          <h4 class="h4" data-i18n="landing.pricing.side2t"></h4>
+          <p class="small muted" data-i18n="landing.pricing.side2d"></p>
+        </div>
+        <div class="card spot" data-reveal>
+          <span class="side-ico"><svg><use href="#i-globe"/></svg></span>
+          <h4 class="h4" data-i18n="landing.pricing.side3t"></h4>
+          <p class="small muted" data-i18n="landing.pricing.side3d"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- faq -->
+<section class="section" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow" data-i18n="nav.faq">الأسئلة</span>
+      <h2 class="h2" data-i18n="landing.faq.title"></h2>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<!-- cta -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band" data-reveal="scale">
+      <div class="cta-band__pattern"></div>
+      <div style="position:relative">
+        <h2 class="h2" data-i18n="landing.cta.title"></h2>
+        <p class="lede" style="margin:14px auto 26px;max-width:520px" data-i18n="landing.cta.lede"></p>
+        <div class="row center gap-12 wrapflex">
+          <a class="btn btn--primary btn--lg" data-route="#/book" data-i18n="landing.cta.b1">ابدأ التجربة</a>
+          <a class="btn btn--ghost btn--lg" data-route="#/dashboard" data-i18n="landing.cta.b2">شوف لوحة الصالون</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__col">
+        <a data-route="#/" class="brand" style="margin-bottom:14px">
+          <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V6l7 7 7-7v13"/></svg></span>
+          <span class="display" data-i18n="brand.name">مَوعِد</span>
+        </a>
+        <p class="small muted" style="max-width:280px" data-i18n="landing.footer.about"></p>
+      </div>
+      <div class="footer__col">
+        <h5 data-i18n="landing.footer.product">المنتج</h5>
+        <a data-scroll="features" data-i18n="nav.features">المزايا</a>
+        <a data-scroll="pricing" data-i18n="nav.pricing">الأسعار</a>
+        <a data-route="#/book" data-i18n="landing.demo.book_t">صفحة الحجز</a>
+        <a data-route="#/dashboard" data-i18n="landing.demo.dash_t">لوحة الصالون</a>
+      </div>
+      <div class="footer__col">
+        <h5 data-i18n="landing.footer.company">الشركة</h5>
+        <a data-scroll="how" data-i18n="nav.how">كيف يشتغل</a>
+        <a data-scroll="faq" data-i18n="nav.faq">الأسئلة</a>
+        <a data-route="#/" data-i18n="common.home">الرئيسية</a>
+      </div>
+      <div class="footer__col">
+        <h5 data-i18n="landing.footer.legal">قانوني</h5>
+        <a data-route="#/" data-i18n="landing.footer.rights">جميع الحقوق محفوظة</a>
+        <a data-route="#/" data-i18n="landing.footer.made">صُنع في الخليج</a>
+      </div>
+    </div>
+    <div class="honest-note" style="margin-top:30px">
+      <svg><use href="#i-info"/></svg>
+      <span data-i18n="landing.footer.demo_note"></span>
+    </div>
+    <div class="footer__bottom">
+      <span data-i18n="landing.footer.rights">جميع الحقوق محفوظة</span>
+      <span class="num">MAWID · <span data-year>2026</span></span>
+    </div>
+  </div>
+</footer>
+</div><!-- /view-landing -->
+
+<!-- ==================== BOOKING ==================== -->
+<div id="view-book" hidden>
+  <div class="book">
+    <div class="wrap">
+      <div class="book__head">
+        <div class="book__salon">
+          <a data-route="#/" class="icon-btn" aria-label="back"><svg style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></a>
+          <span class="avatar avatar--md" style="border-radius:16px">ل</span>
+          <div>
+            <h1 class="display" data-i18n="salon.name">صالون لَمْسة</h1>
+            <p><span data-i18n="salon.branch"></span> · <span data-i18n="salon.open"></span></p>
+          </div>
+        </div>
+        <div class="row gap-8">
+          <div class="picker" data-picker="lang">
+            <button class="picker__btn" type="button"><svg class="globe"><use href="#i-globe"/></svg><span data-picker-label>العربية</span><svg class="caret"><use href="#i-chev"/></svg></button>
+            <div class="picker__menu" data-picker-menu></div>
+          </div>
+          <div class="picker" data-picker="currency">
+            <button class="picker__btn" type="button"><span data-picker-label>KWD</span><svg class="caret"><use href="#i-chev"/></svg></button>
+            <div class="picker__menu" data-picker-menu style="min-width:180px"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="book__layout">
+        <div>
+          <div class="stepper" id="stepper"></div>
+
+          <!-- step 1: service -->
+          <section class="step-pane is-on" data-step="1">
+            <h2 class="pane-title" data-i18n="book.svc.title"></h2>
+            <p class="pane-sub" data-i18n="book.svc.sub"></p>
+            <div class="svc-grid" id="svcGrid"></div>
+            <div class="pane-foot">
+              <span></span>
+              <button class="btn btn--primary" data-goto="2" disabled>
+                <span data-i18n="book.btn.continue">كمّل</span>
+                <svg style="transform:scaleX(-1)"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- step 2: staff -->
+          <section class="step-pane" data-step="2">
+            <h2 class="pane-title" data-i18n="book.staff.title"></h2>
+            <p class="pane-sub" data-i18n="book.staff.sub"></p>
+            <div class="staff-grid" id="staffGrid"></div>
+            <div class="pane-foot">
+              <button class="btn btn--quiet" data-goto="1" data-i18n="book.btn.back">رجوع</button>
+              <button class="btn btn--primary" data-goto="3" disabled>
+                <span data-i18n="book.btn.continue">كمّل</span>
+                <svg style="transform:scaleX(-1)"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- step 3: time -->
+          <section class="step-pane" data-step="3">
+            <h2 class="pane-title" data-i18n="book.time.title"></h2>
+            <p class="pane-sub" data-i18n="book.time.sub"></p>
+            <div class="date-strip" id="dateStrip"></div>
+            <div id="slotArea"></div>
+            <div class="pane-foot">
+              <button class="btn btn--quiet" data-goto="2" data-i18n="book.btn.back">رجوع</button>
+              <button class="btn btn--primary" data-goto="4" disabled>
+                <span data-i18n="book.btn.continue">كمّل</span>
+                <svg style="transform:scaleX(-1)"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- step 4: confirm -->
+          <section class="step-pane" data-step="4">
+            <h2 class="pane-title" data-i18n="book.confirm.title"></h2>
+            <p class="pane-sub" data-i18n="book.confirm.sub"></p>
+            <div class="stack gap-16" style="max-width:520px">
+              <div class="field">
+                <label class="label" data-i18n="common.name">الاسم</label>
+                <input class="input" id="fName" type="text" data-i18n-ph="book.form.name_ph" autocomplete="name">
+                <span class="tiny" style="color:var(--danger);display:none" data-err="name"></span>
+              </div>
+              <div class="field">
+                <label class="label" data-i18n="common.phone">رقم الواتساب</label>
+                <div class="row gap-8">
+                  <select class="select" id="fDial" style="max-width:132px">
+                    <option value="+965">+965 KW</option>
+                    <option value="+966">+966 SA</option>
+                    <option value="+973">+973 BH</option>
+                    <option value="+974">+974 QA</option>
+                    <option value="+968">+968 OM</option>
+                    <option value="+971">+971 AE</option>
+                  </select>
+                  <input class="input" id="fPhone" type="tel" inputmode="tel" data-i18n-ph="book.form.phone_ph" autocomplete="tel">
+                </div>
+                <span class="tiny" style="color:var(--danger);display:none" data-err="phone"></span>
+              </div>
+              <div class="field">
+                <label class="label"><span data-i18n="book.form.notes">ملاحظات</span> <span class="muted" data-i18n="common.optional"></span></label>
+                <textarea class="textarea" id="fNotes" data-i18n-ph="book.form.notes_ph"></textarea>
+              </div>
+              <div class="deposit-box" id="depositBox">
+                <div class="deposit-box__top">
+                  <div>
+                    <div style="font-weight:600;font-size:.9rem" id="depTitle">بدون دفع</div>
+                    <div class="tiny muted" id="depNote"></div>
+                  </div>
+                  <span class="num" style="font-weight:700;color:var(--gold-1)" data-deposit-amount>0.000</span>
+                </div>
+                <div id="depPolicyWrap" style="display:none">
+                  <p class="tiny muted" id="depPolicy" style="margin:8px 0 0"></p>
+                  <button class="btn btn--ghost btn--sm" id="btnPay" type="button" style="margin-top:10px"></button>
+                </div>
+              </div>
+            </div>
+            <div class="pane-foot">
+              <button class="btn btn--quiet" data-goto="3" data-i18n="book.btn.back">رجوع</button>
+              <button class="btn btn--primary btn--lg" id="btnConfirm" data-i18n="book.btn.confirm">أكّد الحجز</button>
+            </div>
+          </section>
+
+          <!-- step 5: success -->
+          <section class="step-pane" data-step="5">
+            <div class="success">
+              <div class="success__tick"><svg><use href="#i-check"/></svg></div>
+              <h2 class="h2" data-i18n="book.success.title"></h2>
+              <p class="lede" style="margin-top:10px" data-i18n="book.success.sub"></p>
+              <div class="success__code"><span class="muted tiny" data-i18n="book.success.code"></span><b id="bookingRef">MAWID-000000</b></div>
+              <div class="success__actions">
+                <button class="btn btn--ghost btn--sm" id="btnIcs"><svg style="width:15px;height:15px"><use href="#i-calendar"/></svg><span data-i18n="book.success.addcal">أضف للتقويم</span></button>
+                <a class="btn btn--primary btn--sm" id="btnWaConfirm" target="_blank" rel="noopener"><svg style="width:15px;height:15px"><use href="#i-whatsapp"/></svg><span data-i18n="book.success.whatsapp">أرسل التأكيد</span></a>
+                <a class="btn btn--ghost btn--sm" data-route="#/dashboard" data-i18n="book.success.dash">شوف في اللوحة</a>
+                <button class="btn btn--quiet btn--sm" id="btnAgain" data-i18n="book.success.again">احجز موعد تاني</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- summary -->
+        <aside class="summary card card--pad">
+          <div class="summary__salon">
+            <span class="avatar avatar--sm">ل</span>
+            <div>
+              <div style="font-weight:600;font-size:.9rem" data-i18n="salon.name">صالون لَمْسة</div>
+              <div class="tiny muted" data-i18n="salon.branch"></div>
+            </div>
+          </div>
+          <h4 class="h4" style="margin-bottom:14px" data-i18n="book.sum.title">ملخص الحجز</h4>
+          <div class="summary__rows" id="sumRows"></div>
+          <div class="summary__total">
+            <span class="muted small" data-i18n="book.sum.total">الإجمالي</span>
+            <span class="v num" id="sumTotal">0.000</span>
+          </div>
+          <div class="row between" style="margin-top:10px">
+            <span class="tiny muted" data-i18n="book.sum.due">المتبقي في الصالون</span>
+            <span class="num small" id="sumDue">0.000</span>
+          </div>
+          <div class="honest-note" style="margin-top:16px">
+            <svg><use href="#i-info"/></svg>
+            <span data-i18n="landing.footer.demo_note"></span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DASHBOARD ==================== -->
+<div id="view-dash" hidden>
+  <div class="dash">
+    <aside class="side" id="side">
+      <a data-route="#/" class="side__brand brand">
+        <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V6l7 7 7-7v13"/></svg></span>
+        <span>
+          <span class="display" data-i18n="brand.name">مَوعِد</span>
+          <span class="brand__latin" style="display:block;line-height:1">SALON</span>
+        </span>
+      </a>
+      <nav class="side__nav" id="sideNav"></nav>
+      <div class="side__foot">
+        <a class="btn btn--ghost btn--sm btn--block" data-route="#/book"><svg style="width:15px;height:15px"><use href="#i-link"/></svg><span data-i18n="dash.nav.site">صفحة الحجز</span></a>
+        <div class="side__user">
+          <span class="avatar avatar--sm">ل</span>
+          <div style="min-width:0">
+            <div class="nm" data-i18n="salon.name">صالون لَمْسة</div>
+            <div class="rl" data-i18n="salon.branch"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="top">
+        <button class="icon-btn" id="menuBtn" style="display:none" aria-label="menu"><svg><use href="#i-menu"/></svg></button>
+        <div>
+          <div class="top__title" id="topTitle" data-i18n="dash.nav.overview">نظرة عامة</div>
+          <div class="top__sub" id="topSub" data-i18n="dash.top.sub"></div>
+        </div>
+        <div class="top__search">
+          <svg><use href="#i-search"/></svg>
+          <input class="input" id="globalSearch" data-i18n-ph="dash.top.search_ph">
+        </div>
+        <div class="picker" data-picker="lang">
+          <button class="picker__btn" type="button"><svg class="globe"><use href="#i-globe"/></svg><span data-picker-label>العربية</span><svg class="caret"><use href="#i-chev"/></svg></button>
+          <div class="picker__menu" data-picker-menu></div>
+        </div>
+        <div class="picker" data-picker="currency">
+          <button class="picker__btn" type="button"><span data-picker-label>KWD</span><svg class="caret"><use href="#i-chev"/></svg></button>
+          <div class="picker__menu" data-picker-menu style="min-width:180px"></div>
+        </div>
+        <button class="icon-btn" id="bellBtn" aria-label="notifications" style="position:relative">
+          <svg><use href="#i-bell"/></svg>
+          <span style="position:absolute;inset-block-start:8px;inset-inline-end:9px;width:7px;height:7px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 8px var(--gold-glow)"></span>
+        </button>
+      </div>
+
+      <!-- overview -->
+      <section class="view is-on" data-view="overview">
+        <div class="kpis" id="kpis"></div>
+        <div class="dash-grid">
+          <div class="panel">
+            <div class="panel__head">
+              <div>
+                <div class="panel__t" data-i18n="dash.chart.title">الإيراد آخر ٧ أيام</div>
+                <div class="panel__s" data-i18n="dash.chart.sub">بالعملة المختارة</div>
+              </div>
+              <span class="chip chip--gold num" id="chartTotal"></span>
+            </div>
+            <div class="chart" id="chartBox" style="flex:1;min-height:230px"></div>
+          </div>
+          <div class="panel">
+            <div class="panel__head">
+              <div>
+                <div class="panel__t" data-i18n="dash.today.title">مواعيد اليوم</div>
+                <div class="panel__s" data-i18n="dash.today.sub">مرتبة حسب الوقت</div>
+              </div>
+            </div>
+            <div class="timeline" id="todayList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- calendar -->
+      <section class="view" data-view="calendar">
+        <div class="panel">
+          <div class="panel__head">
+            <div>
+              <div class="panel__t" data-i18n="dash.cal.title">تقويم اليوم</div>
+              <div class="panel__s" data-i18n="dash.cal.hint">اضغط على أي موعد للتفاصيل</div>
+            </div>
+            <div class="row gap-8">
+              <span class="chip" id="calDate"></span>
+            </div>
+          </div>
+          <div class="cal" id="calGrid"></div>
+        </div>
+      </section>
+
+      <!-- bookings -->
+      <section class="view" data-view="bookings">
+        <div class="panel">
+          <div class="panel__head">
+            <div>
+              <div class="panel__t" data-i18n="dash.bookings.title">كل الحجوزات</div>
+              <div class="panel__s" data-i18n="dash.bookings.sub">اضغط على الصف للتفاصيل</div>
+            </div>
+          </div>
+          <div class="filters" id="bookingFilters"></div>
+          <div style="overflow-x:auto">
+            <table class="tbl" id="bookingsTable"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- services -->
+      <section class="view" data-view="services">
+        <div class="panel">
+          <div class="panel__head">
+            <div>
+              <div class="panel__t" data-i18n="dash.services.title">الخدمات</div>
+              <div class="panel__s" data-i18n="dash.services.sub"></div>
+            </div>
+            <button class="btn btn--primary btn--sm" id="addServiceBtn"><svg style="width:15px;height:15px"><use href="#i-plus"/></svg><span data-i18n="dash.services.add">خدمة جديدة</span></button>
+          </div>
+          <div class="mgmt" id="servicesGrid"></div>
+        </div>
+      </section>
+
+      <!-- team -->
+      <section class="view" data-view="team">
+        <div class="panel">
+          <div class="panel__head">
+            <div>
+              <div class="panel__t" data-i18n="dash.team.title">الفنيون</div>
+              <div class="panel__s" data-i18n="dash.team.sub"></div>
+            </div>
+            <button class="btn btn--primary btn--sm" id="addStaffBtn"><svg style="width:15px;height:15px"><use href="#i-plus"/></svg><span data-i18n="dash.team.add">فني جديد</span></button>
+          </div>
+          <div class="mgmt" id="staffGridDash"></div>
+        </div>
+      </section>
+
+      <!-- whatsapp -->
+      <section class="view" data-view="whatsapp">
+        <div class="wa-grid">
+          <div class="panel">
+            <div class="panel__head">
+              <div>
+                <div class="panel__t" data-i18n="dash.wa.template">قالب الرسالة</div>
+                <div class="panel__s" data-i18n="dash.wa.template_hint"></div>
+              </div>
+            </div>
+            <textarea class="textarea" id="waTemplate" style="min-height:150px;font-size:.88rem;line-height:1.9"></textarea>
+            <div class="tokens" id="waTokens"></div>
+            <hr class="divider">
+            <div class="row gap-12 wrapflex">
+              <div class="field" style="flex:1;min-width:200px">
+                <label class="label" data-i18n="dash.wa.phone">رقم العميل</label>
+                <input class="input" id="waPhone" value="+96550001234">
+              </div>
+              <div class="field" style="min-width:150px">
+                <label class="label" data-i18n="dash.wa.timing">وقت التذكير</label>
+                <select class="select" id="waTiming">
+                  <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="24">24</option>
+                </select>
+              </div>
+            </div>
+            <div class="row gap-8 wrapflex" style="margin-top:16px">
+              <a class="btn btn--primary btn--sm" id="waOpen" target="_blank" rel="noopener"><svg style="width:15px;height:15px"><use href="#i-whatsapp"/></svg><span data-i18n="dash.wa.send">افتح واتساب</span></a>
+              <button class="btn btn--ghost btn--sm" id="waCopy"><svg style="width:15px;height:15px"><use href="#i-copy"/></svg><span data-i18n="dash.wa.copy">انسخ الرسالة</span></button>
+            </div>
+            <div class="honest-note" style="margin-top:16px">
+              <svg><use href="#i-info"/></svg>
+              <span data-i18n="dash.wa.note"></span>
+            </div>
+          </div>
+          <div>
+            <div class="panel__t" style="margin-bottom:12px" data-i18n="dash.wa.preview">المعاينة</div>
+            <div class="wa-preview">
+              <div class="wa-bubble wa-bubble--out" id="waBubble"></div>
+              <div class="wa-meta"><span class="num" id="waClock"></span><span>✓✓</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- settings -->
+      <section class="view" data-view="settings">
+        <div class="set-grid">
+          <div class="panel">
+            <div class="panel__t" style="margin-bottom:6px" data-i18n="dash.settings.salon">بيانات الصالون</div>
+            <div class="panel__s" style="margin-bottom:16px" data-i18n="dash.settings.salon_d"></div>
+            <div class="field" style="margin-bottom:12px">
+              <label class="label" data-i18n="common.name">الاسم</label>
+              <input class="input" id="setName" value="صالون لَمْسة">
+            </div>
+            <div class="field">
+              <label class="label" data-i18n="common.phone">رقم الواتساب</label>
+              <input class="input" id="setPhone" value="+96550001234">
+            </div>
+            <hr class="divider">
+            <div class="set-row">
+              <div>
+                <div class="set-row__t" data-i18n="dash.settings.deposit">العربون</div>
+                <div class="set-row__d" data-i18n="dash.settings.deposit_d"></div>
+              </div>
+              <label class="switch"><input type="checkbox" id="setDeposit" checked><span class="track"></span></label>
+            </div>
+            <div class="set-row">
+              <div>
+                <div class="set-row__t" data-i18n="dash.settings.reminder">تذكير واتساب</div>
+                <div class="set-row__d" data-i18n="dash.settings.reminder_d"></div>
+              </div>
+              <label class="switch"><input type="checkbox" id="setReminder" checked><span class="track"></span></label>
+            </div>
+            <div class="set-row">
+              <div>
+                <div class="set-row__t" data-i18n="dash.settings.deposit_amount">قيمة العربون</div>
+                <div class="set-row__d num" id="depositLabel"></div>
+              </div>
+              <input class="input num" id="setDepositAmount" style="max-width:120px" value="2.000">
+            </div>
+            <div class="set-row">
+              <div><div class="set-row__t" data-i18n="dash.settings.deposit_mode"></div></div>
+              <select class="select" id="setDepositMode" style="max-width:190px">
+                <option value="fixed" data-i18n="dash.settings.mode_fixed"></option>
+                <option value="percent" data-i18n="dash.settings.mode_percent"></option>
+              </select>
+            </div>
+            <div class="set-row">
+              <div><div class="set-row__t" data-i18n="dash.settings.scope"></div></div>
+              <select class="select" id="setDepositScope" style="max-width:190px">
+                <option value="global" data-i18n="dash.settings.scope_global"></option>
+                <option value="services" data-i18n="dash.settings.scope_services"></option>
+              </select>
+            </div>
+            <div class="set-row" id="depServiceRow" style="display:none">
+              <div>
+                <div class="set-row__t" data-i18n="dash.settings.scope_services"></div>
+                <div class="set-row__d" id="depServiceList"></div>
+              </div>
+            </div>
+            <div class="set-row">
+              <div><div class="set-row__t" data-i18n="dash.settings.window"></div></div>
+              <input class="input num" id="setDepositWindow" style="max-width:90px" value="24">
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__t" style="margin-bottom:16px" data-i18n="dash.settings.lang">اللغة</div>
+            <div class="set-row">
+              <div>
+                <div class="set-row__t" data-i18n="dash.settings.lang">اللغة</div>
+                <div class="set-row__d" data-i18n="dash.settings.lang_d"></div>
+              </div>
+              <select class="select" id="setLang" style="max-width:190px"></select>
+            </div>
+            <div class="set-row">
+              <div>
+                <div class="set-row__t" data-i18n="dash.settings.currency">العملة</div>
+                <div class="set-row__d" data-i18n="dash.settings.currency_d"></div>
+              </div>
+              <select class="select" id="setCurrency" style="max-width:190px"></select>
+            </div>
+            <hr class="divider">
+            <p class="tiny muted" data-i18n="dash.settings.saved"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer"></div>
+<div class="modal" id="modal"></div>
+<div class="toasts" id="toasts"></div>
+
+<script src="assets/i18n-ar.js"></script>
+<script src="assets/i18n-en.js"></script>
+<script src="assets/i18n-ur.js"></script>
+<script src="assets/i18n-hi.js"></script>
+<script src="assets/i18n-fil.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/landing.js"></script>
+<script src="assets/book.js"></script>
+<script src="assets/dash.js"></script>
+</body>
+</html>
