@@ -323,7 +323,6 @@
       UI.toast(M.t('book.success.addcal'), 'gold');
     };
     showStep(5);
-    UI.toast(M.t('book.success.title'), 'gold');
     window.dispatchEvent(new CustomEvent('mawid:booking-created', { detail: b }));
   }
 

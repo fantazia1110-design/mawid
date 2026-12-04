@@ -624,3 +624,6 @@
   .bookings-table{display:none}
   .bookings-cards{display:grid}
 }
+
+/* keep a two-word term from breaking across lines (e.g. "كي نت") */
+.nw{white-space:nowrap}

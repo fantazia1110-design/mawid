@@ -135,7 +135,7 @@
           '</div>' +
           '<div class="svc-page__block"><div class="svc-page__label">أسئلة شائعة</div>' +
             faq.map(function (q) {
-              return '<div class="svc-faq"><b>' + esc(q[0]) + '</b><span>' + esc(q[1]) + '</span></div>';
+              return '<div class="svc-faq"><b>' + esc(q[0]) + '</b><span>' + esc(q[1]).replace(/كي نت/g, '<span class="nw">كي نت</span>') + '</span></div>';
             }).join('') +
           '</div>' +
         '</div>' +
