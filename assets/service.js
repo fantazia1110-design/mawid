@@ -69,7 +69,7 @@
   }
   function payFaq(s) {
     if (!depositFor(s)) return 'لأ، مفيش دفع أونلاين. الحجز من غير أي مبلغ، وتدفع كامل في الصالون.';
-    return 'الدفع في الصالون، إلا العربون (' + M.formatMoney(depositFor(s)) + '): بيظهر قبل التأكيد وبيتخصم من قيمة الخدمة. الدفع الأونلاين لسه مش مفعّل في النسخة التجريبية، مفيش بوابة دفع ولا كي نت.';
+    return 'الدفع في الصالون، إلا العربون (' + M.formatMoney(depositFor(s)) + '): بيظهر قبل التأكيد وبيتخصم من قيمة الخدمة. الدفع الأونلاين لسه مش مفعّل في النسخة التجريبية، مفيش بوابة دفع ولا كي نت.';
   }
 
   function staffCard(p) {
@@ -135,7 +135,7 @@
           '</div>' +
           '<div class="svc-page__block"><div class="svc-page__label">أسئلة شائعة</div>' +
             faq.map(function (q) {
-              return '<div class="svc-faq"><b>' + esc(q[0]) + '</b><span>' + esc(q[1]).replace(/كي نت/g, '<span class="nw">كي نت</span>') + '</span></div>';
+              return '<div class="svc-faq"><b>' + esc(q[0]) + '</b><span>' + esc(q[1]).replace(/كي نت/g, '<span class="nw">كي نت</span>') + '</span></div>';
             }).join('') +
           '</div>' +
         '</div>' +
