@@ -24,11 +24,16 @@
   function renderHomeServices() {
     var box = $('#homeServices');
     if (!box) return;
-    box.innerHTML = (D.SERVICES || []).filter(function (x) { return !x.off; }).map(function (s) {
+    var live = (D.SERVICES || []).filter(function (x) { return !x.off; });
+    if (!live.length) {
+      box.innerHTML = '<p class="small muted" style="padding:18px 4px">' + esc(M.t('landing.svc_empty')) + '</p>';
+      return;
+    }
+    box.innerHTML = live.map(function (s) {
       return '<a class="svc svc--link" data-route="#/service?id=' + encodeURIComponent(s.id) + '" href="#/service?id=' + encodeURIComponent(s.id) + '">' +
         '<span class="svc__ico">' + UI.icon(s.icon) + '</span>' +
         '<span class="svc__body">' +
-        '<span class="svc__name">' + esc(M.t(s.nameKey)) + '</span>' +
+        '<span class="svc__name">' + esc(D.svcLabel(s)) + '</span>' +
         '<span class="svc__meta">' + s.min + ' ' + M.t('common.minutes') + '</span></span>' +
         '<span class="svc__price num">' + M.formatMoney(s.price) + '</span>' +
         '<span class="svc__check">' + UI.icon('arrow') + '</span></a>';
@@ -110,7 +115,7 @@
         '<div class="svc-page__main">' +
           '<div class="svc-page__head">' +
             '<span class="svc-page__ico">' + UI.icon(s.icon) + '</span>' +
-            '<div><h1 class="svc-page__t">' + esc(M.t(s.nameKey)) + '</h1>' +
+            '<div><h1 class="svc-page__t">' + esc(D.svcLabel(s)) + '</h1>' +
             '<div class="svc-page__meta">' + s.min + ' ' + M.t('common.minutes') + ' · ' + M.formatMoney(s.price) + '</div></div>' +
           '</div>' +
           '<p class="svc-page__d">' + esc(DESC[s.id] || '') + '</p>' +
@@ -148,7 +153,7 @@
             ? '<div class="svc-page__block"><div class="svc-page__label">خدمات تانية</div>' +
               others.map(function (o) {
                 return '<a class="svc-page__other" data-route="#/service?id=' + encodeURIComponent(o.id) + '">' +
-                  '<span>' + esc(M.t(o.nameKey)) + '</span>' +
+                  '<span>' + esc(D.svcLabel(o)) + '</span>' +
                   '<b class="num">' + M.formatMoney(o.price) + '</b></a>';
               }).join('') + '</div>'
             : '') +
@@ -182,7 +187,7 @@
       row.setAttribute('role', 'button');
       row.setAttribute('tabindex', '0');
       row.style.cursor = 'pointer';
-      row.title = M.t(s.nameKey);
+      row.title = D.svcLabel(s);
     });
   }
 

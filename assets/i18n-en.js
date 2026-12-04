@@ -15,6 +15,7 @@
       saved: 'Saved', loading: 'Loading…', more: 'More', home: 'Home', required: 'Required'
     },
     landing: {
+      svc_empty: 'No services on show right now. The salon is updating them, try again shortly.',
       hero: {
         badge: 'Booking for salons, barbershops and spas',
         h1a: "Your salon's calendar",
@@ -97,22 +98,43 @@
     book: {
       head: { title: 'Book your appointment', sub: 'Pick a service, a stylist and a time. Confirmation arrives on WhatsApp.' },
       steps: { service: 'Service', staff: 'Stylist', time: 'Time', confirm: 'Confirm' },
-      svc: { title: 'What are you booking?', sub: 'One service per booking.' },
+      svc: { empty: 'No services are bookable right now. The salon is updating them, try again shortly.', title: 'What are you booking?', sub: 'One service per booking.' },
       staff: { title: 'Who would you like?', sub: 'Each stylist has their own services and hours.', free: 'Available today', busy: 'Busy' },
-      time: { title: 'When suits you?', sub: 'Only open slots are shown.', morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', taken: 'Booked' },
+      time: { closed: 'The salon is closed that day. Try another day.', empty: 'No times left on this day. Try another day or another stylist.', title: 'When suits you?', sub: 'Only open slots are shown.', morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', taken: 'Booked' },
       confirm: { title: 'Last step', sub: 'We only need this to confirm.' },
       form: {
         name_ph: 'Full name', phone_ph: 'e.g. 5000 1234', notes: 'Notes for the salon',
         notes_ph: 'e.g. I prefer a quiet appointment', deposit: 'Pay a deposit', deposit_d: 'Comes off the service price and reduces no-shows.'
       },
       pay: { deposit_t: 'Deposit', deposit_d: 'Deducted from the service price on the day.', policy: 'Cancel {h} hours before and the full deposit goes back to the same payment method.', btn: 'Pay the deposit', placeholder: 'Payment is a switchable placeholder in this demo: no gateway connected, no KNet.', nodeposit_t: 'No payment', nodeposit_d: 'This service takes no deposit, so the booking needs no payment.' },
+      err: { missing: 'Pick the service, the stylist and the time first.' },
       sum: { title: 'Booking summary', service: 'Service', staff: 'Stylist', date: 'Date', time: 'Time', duration: 'Duration', deposit: 'Deposit', total: 'Total', due: 'Due at the salon', empty: 'No service selected yet' },
       btn: { continue: 'Continue', confirm: 'Confirm booking', back: 'Back' },
       success: { title: 'Your appointment is booked', sub: 'The confirmation went to WhatsApp, and a reminder will follow before your visit.', code: 'Booking ref', addcal: 'Add to calendar', whatsapp: 'Send confirmation on WhatsApp', again: 'Book another', dash: 'See it in the dashboard' },
       validate: { name: 'Please enter your name', phone: 'WhatsApp number is missing or invalid', service: 'Pick a service', staff: 'Pick a stylist', time: 'Pick a time' }
     },
+    manage: {
+      short: 'Manage booking',
+      title: 'Manage your booking',
+      sub: 'Enter the booking code you got after booking to cancel it or move it.',
+      home: 'Back to home',
+      customer: 'Booked under',
+      ref: 'Booking code',
+      find: 'Find my booking',
+      notfound: 'No booking with that code. Check the code in your confirmation message.',
+      cancel: 'Cancel booking',
+      cancel_yes: 'Sure? Tap again to cancel',
+      resched: 'Change the time',
+      day: 'Pick a day',
+      no_slots: 'No times left on that day.',
+      closed: 'The salon is closed that day.',
+      done_cancel: 'Booking cancelled. Any deposit goes back under the cancellation policy.',
+      done_resched: 'Time changed, the booking code stays the same.'
+    },
     dash: {
       nav: { overview: 'Overview', calendar: 'Calendar', bookings: 'Bookings', services: 'Services', team: 'Team', whatsapp: 'WhatsApp', settings: 'Settings', site: 'Booking page' },
+      day: { sun: 'Sunday', mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday' },
+      hours: { title: 'Opening hours', closed: 'Closed' },
       top: { title: 'Salon dashboard', sub: 'Every appointment for today, on one screen', search_ph: 'Search by client name or number…' },
       kpi: { today: 'Bookings today', revenue: 'Expected revenue', deposit: 'Deposits collected', attendance: 'Attendance rate', vs: 'vs yesterday' },
       chart: { title: 'Revenue, last 7 days', sub: 'In the selected currency' },
@@ -122,7 +144,7 @@
       filter: { all: 'All', confirmed: 'Confirmed', pending: 'Awaiting deposit', done: 'Completed', cancelled: 'Cancelled' },
       status: { confirmed: 'Confirmed', pending: 'Awaiting deposit', done: 'Completed', cancelled: 'Cancelled' },
       services: { title: 'Services', sub: 'Prices can change any time', add: 'New service', active: 'Active', inactive: 'Paused' },
-      team: { title: 'Team', sub: 'Services and hours per stylist', add: 'New stylist', today: "Today's appointments" },
+      team: { role: 'Role', title: 'Team', sub: 'Services and hours per stylist', add: 'New stylist', today: "Today's appointments" },
       wa: {
         title: 'WhatsApp', sub: 'Confirmation template and send link',
         template: 'Message template', template_hint: 'Tap a variable to add it at the end of the text.',

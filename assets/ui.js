@@ -11,7 +11,7 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /* ---------- routing ---------- */
-  const views = { landing: $('#view-landing'), book: $('#view-book'), service: $('#view-service'), dash: $('#view-dash') };
+  const views = { landing: $('#view-landing'), book: $('#view-book'), service: $('#view-service'), dash: $('#view-dash'), manage: $('#view-manage') };
 
   /* The hosted wrapper can serve this page inside a frame whose URL carries a
      short-lived token, so we never rely on the browser to navigate: the route
@@ -34,6 +34,7 @@
     if (h.startsWith('#/service')) return 'service';
     if (h.startsWith('#/book')) return 'book';
     if (h.startsWith('#/dashboard')) return 'dash';
+    if (h.startsWith('#/manage')) return 'manage';
     return 'landing';
   }
 

@@ -39,6 +39,15 @@
   };
 
   /* deposit due for one service, in base currency, from that service's own field */
+  /* a service's display name: the salon's own text when it typed one,
+     otherwise the built-in translation for the seeded rows */
+  function svcLabel(svc) {
+    if (!svc) return '';
+    if (svc.custom) return svc.custom;
+    const M = window.MAWID;
+    return M && M.t ? M.t(svc.nameKey || '') : (svc.nameKey || '');
+  }
+
   function depositFor(svc) {
     if (!svc) return 0;
     const d = svc.deposit || {};
@@ -112,6 +121,151 @@
     try { window.dispatchEvent(new CustomEvent('mawid:services-changed')); } catch (e) {}
   }
   applyServiceState();
+
+  /* ---------- catalog: services, team, opening hours, time off ----------
+     One JSON blob in localStorage so everything the salon edits in the
+     dashboard is still there after a refresh, and the booking page reads
+     the same rows. In production these live in the database. */
+  const CAT_KEY = 'mawid.catalog.v1';
+  let catMem = null;
+  function catRaw() {
+    try {
+      const r = localStorage.getItem(CAT_KEY);
+      if (r) return JSON.parse(r) || {};
+      return catMem || {};
+    } catch (e) { return catMem || {}; }
+  }
+  function catStore() {
+    const c = catRaw();
+    return {
+      services: c.services || [],
+      staff: c.staff || [],
+      removedServices: c.removedServices || [],
+      removedStaff: c.removedStaff || [],
+      hours: c.hours || {},
+      timeoff: c.timeoff || []
+    };
+  }
+  function catWrite(c) {
+    catMem = c;
+    try { localStorage.setItem(CAT_KEY, JSON.stringify(c)); } catch (e) {}
+  }
+  function catEmit() {
+    try { window.dispatchEvent(new CustomEvent('mawid:catalog-changed')); } catch (e) {}
+  }
+  /* rows the salon added or edited are merged into the demo arrays in place,
+     so every screen (booking, service page, dashboard) sees the same list */
+  function applyCatalog() {
+    const c = catStore();
+    c.removedServices.forEach((id) => {
+      const i = SERVICES.findIndex((s) => s.id === id);
+      if (i >= 0) SERVICES.splice(i, 1);
+    });
+    c.services.forEach((row) => {
+      if (!row || !row.id) return;
+      const found = SERVICES.find((s) => s.id === row.id);
+      if (found) Object.assign(found, row);
+      else SERVICES.push(Object.assign({ nameKey: 'common.custom', icon: 'scissors', deposit: { mode: 'none', value: 0 } }, row));
+    });
+    c.removedStaff.forEach((id) => {
+      const i = STAFF.findIndex((x) => x.id === id);
+      if (i >= 0) STAFF.splice(i, 1);
+    });
+    c.staff.forEach((row) => {
+      if (!row || !row.id) return;
+      const found = STAFF.find((x) => x.id === row.id);
+      if (found) Object.assign(found, row);
+      else STAFF.push(Object.assign({ roleKey: 'role.barber', services: [], hue: 40, free: true, rating: 0, reviews: 0 }, row));
+    });
+  }
+  function addService(row) {
+    const c = catStore();
+    c.services.push(row);
+    catWrite(c); applyCatalog(); catEmit();
+    return row;
+  }
+  function updateServiceRow(id, patch) {
+    const c = catStore();
+    const i = c.services.findIndex((r) => r.id === id);
+    if (i >= 0) c.services[i] = Object.assign({}, c.services[i], patch);
+    else {
+      const live = SERVICES.find((s) => s.id === id);
+      c.services.push(Object.assign({}, live, patch));
+    }
+    catWrite(c); applyCatalog(); catEmit();
+  }
+  function removeService(id) {
+    const c = catStore();
+    c.services = c.services.filter((r) => r.id !== id);
+    if (c.removedServices.indexOf(id) < 0) c.removedServices.push(id);
+    catWrite(c); applyCatalog(); catEmit();
+  }
+  function addStaff(row) {
+    const c = catStore();
+    c.staff.push(row);
+    catWrite(c); applyCatalog(); catEmit();
+    return row;
+  }
+  function updateStaffRow(id, patch) {
+    const c = catStore();
+    const i = c.staff.findIndex((r) => r.id === id);
+    if (i >= 0) c.staff[i] = Object.assign({}, c.staff[i], patch);
+    else {
+      const live = STAFF.find((x) => x.id === id);
+      c.staff.push(Object.assign({}, live, patch));
+    }
+    catWrite(c); applyCatalog(); catEmit();
+  }
+  function removeStaff(id) {
+    const c = catStore();
+    c.staff = c.staff.filter((r) => r.id !== id);
+    if (c.removedStaff.indexOf(id) < 0) c.removedStaff.push(id);
+    catWrite(c); applyCatalog(); catEmit();
+  }
+
+  /* ---------- opening hours + time off ---------- */
+  const WEEK = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  function hoursAll() {
+    const c = catStore();
+    const out = {};
+    WEEK.forEach((w, i) => {
+      const h = c.hours[i] || {};
+      out[i] = {
+        closed: !!h.closed,
+        open: h.open || SALON.open,
+        close: h.close || SALON.close
+      };
+    });
+    return out;
+  }
+  function setHours(map) {
+    const c = catStore();
+    c.hours = Object.assign({}, c.hours, map || {});
+    catWrite(c); catEmit();
+  }
+  function hoursFor(dayISO) {
+    const d = new Date(dayISO + 'T12:00:00');
+    const all = hoursAll();
+    return all[d.getDay()] || { closed: false, open: SALON.open, close: SALON.close };
+  }
+  function timeOffAll() { return catStore().timeoff; }
+  function addTimeOff(entry) {
+    const c = catStore();
+    c.timeoff.push(Object.assign({ id: 'off-' + Date.now() }, entry));
+    catWrite(c); catEmit();
+  }
+  function removeTimeOff(id) {
+    const c = catStore();
+    c.timeoff = c.timeoff.filter((r) => r.id !== id);
+    catWrite(c); catEmit();
+  }
+  function isTimeOff(staffId, dayISO) {
+    return timeOffAll().some((r) => r.day === dayISO && (r.staff === staffId || r.staff === 'all'));
+  }
+  function toMin(t) {
+    const p = String(t || '0:0').split(':');
+    return (Number(p[0]) || 0) * 60 + (Number(p[1]) || 0);
+  }
 
   function isoDay(d) {
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -194,10 +348,13 @@
 
   function slotsFor(staffId, dayISO, serviceId) {
     const out = [];
+    const hrs = hoursFor(dayISO);
+    if (hrs.closed) return out;              /* salon closed that day */
+    if (isTimeOff(staffId, dayISO)) return out; /* stylist is off that day */
     const booked = new Set(
       all().filter((b) => b.staff === staffId && b.day === dayISO && b.status !== 'cancelled').map((b) => b.time)
     );
-    for (let m = 10 * 60; m <= 21 * 60; m += 30) {
+    for (let m = toMin(hrs.open); m <= toMin(hrs.close) - 30; m += 30) {
       const hh = String(Math.floor(m / 60)).padStart(2, '0');
       const mm = String(m % 60).padStart(2, '0');
       const t = hh + ':' + mm;
@@ -208,5 +365,15 @@
   }
 
   applyServiceState();
-  window.MAWID_DATA = { SERVICES, STAFF, SALON, depositFor, depositInfo, all, add, update, remove, slotsFor, ref, todayISO, isoDay, seed, setServiceState, serviceState: svcRead };
+  applyCatalog();
+  window.MAWID_DATA = {
+    SERVICES, STAFF, SALON, depositFor, depositInfo, svcLabel, all, add, update, remove, slotsFor, ref, todayISO, isoDay, seed,
+    setServiceState, serviceState: svcRead,
+    catalog: {
+      addService, updateServiceRow, removeService,
+      addStaff, updateStaffRow, removeStaff,
+      hoursAll, setHours, hoursFor, WEEK,
+      timeOffAll, addTimeOff, removeTimeOff, isTimeOff
+    }
+  };
 })();

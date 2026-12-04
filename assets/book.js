@@ -60,12 +60,16 @@
     if (!box) return;
     const bookable = D.SERVICES.filter((x) => !x.off);
     if (state.service && !bookable.some((x) => x.id === state.service)) state.service = null;
+    if (!bookable.length) {
+      box.innerHTML = '<p class="small muted" style="padding:18px 4px">' + M.t('book.svc.empty') + '</p>';
+      return;
+    }
     box.innerHTML = bookable.map(
       (s) =>
         '<button class="svc' + (state.service === s.id ? ' is-on' : '') + '" type="button" data-svc="' + s.id + '">' +
         '<span class="svc__ico">' + icon(s.icon) + '</span>' +
         '<span class="svc__body">' +
-        '<span class="svc__name">' + M.t(s.nameKey) + '</span>' +
+        '<span class="svc__name">' + D.svcLabel(s) + '</span>' +
         '<span class="svc__meta">' + s.min + ' ' + M.t('common.minutes') + '</span></span>' +
         '<span class="svc__price num">' + M.formatMoney(s.price) + '</span>' +
         '<span class="svc__check">' + icon('check') + '</span></button>'
@@ -162,6 +166,11 @@
       return;
     }
     const slots = D.slotsFor(state.staff, state.day, state.service);
+    if (!slots.some((x) => x.free)) {
+      const closed = D.catalog.hoursFor(state.day).closed;
+      box.innerHTML = '<p class="small muted" style="padding:18px 4px">' + M.t(closed ? 'book.time.closed' : 'book.time.empty') + '</p>';
+      return;
+    }
     const groups = { morning: [], afternoon: [], evening: [] };
     slots.forEach((s) => {
       const h = Number(s.time.split(':')[0]);
@@ -201,7 +210,7 @@
     const dep = D.depositFor(svc);
     const total = svc ? svc.price : 0;
     const items = [
-      { k: 'book.sum.service', v: svc ? M.t(svc.nameKey) : '—' },
+      { k: 'book.sum.service', v: svc ? D.svcLabel(svc) : '—' },
       { k: 'book.sum.staff', v: state.staff ? staffName(state.staff) : '—' },
       { k: 'book.sum.date', v: state.day ? M.formatDate(new Date(state.day + 'T12:00:00'), 'short') : '—' },
       { k: 'book.sum.time', v: state.time ? M.formatTime(state.time) : '—' },
@@ -243,12 +252,12 @@
   }
 
   function confirmationText(b) {
-    const svc = svcById(b.service);
-    const date = M.formatDate(new Date(b.day + 'T12:00:00'));
+    const svc = svcById(b.service) || { nameKey: '', min: 0, price: 0 };
+    const date = M.formatDate(new Date((b.day || D.todayISO()) + 'T12:00:00'));
     return (
       M.t('book.success.title') + ' ✓\n' +
       M.t('salon.name') + ' — ' + M.t('salon.branch') + '\n' +
-      M.t('book.sum.service') + ': ' + M.t(svc.nameKey) + '\n' +
+      M.t('book.sum.service') + ': ' + D.svcLabel(svc) + '\n' +
       M.t('book.sum.staff') + ': ' + staffName(b.staff) + '\n' +
       M.t('book.sum.date') + ': ' + date + '\n' +
       M.t('book.sum.time') + ': ' + M.formatTime(b.time) + '\n' +
@@ -258,14 +267,14 @@
   }
 
   function makeIcs(b) {
-    const svc = svcById(b.service);
-    const start = new Date(b.day + 'T' + b.time + ':00');
+    const svc = svcById(b.service) || { nameKey: '', min: 30, price: 0 };
+    const start = new Date((b.day || D.todayISO()) + 'T' + (b.time || '10:00') + ':00');
     const end = new Date(start.getTime() + svc.min * 60000);
     const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
     return [
       'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MAWID//Booking//EN', 'BEGIN:VEVENT',
       'UID:' + b.id + '@mawid', 'DTSTAMP:' + fmt(new Date()), 'DTSTART:' + fmt(start), 'DTEND:' + fmt(end),
-      'SUMMARY:' + M.t(svc.nameKey) + ' — ' + M.t('salon.name'),
+      'SUMMARY:' + D.svcLabel(svc) + ' — ' + M.t('salon.name'),
       'DESCRIPTION:' + M.t('book.success.code') + ' ' + UI.ltrText(b.id),
       'LOCATION:' + M.t('salon.branch'),
       'END:VEVENT', 'END:VCALENDAR'
@@ -290,6 +299,10 @@
     setErr('name', !name);
     setErr('phone', phone.replace(/\D/g, '').length < 7);
     if (!ok) return;
+    if (!state.service || !state.staff || !state.time || !svcById(state.service)) {
+      UI.toast(M.t('book.err.missing'), 'gold');
+      return;
+    }
 
     const b = {
       id: D.ref(),

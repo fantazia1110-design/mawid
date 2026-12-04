@@ -10,7 +10,7 @@
   const svcById = (id) => D.SERVICES.find((s) => s.id === id);
   const staffById = (id) => D.STAFF.find((s) => s.id === id);
   const staffName = (id) => (staffById(id) || {}).name || id;
-  const svcName = (id) => M.t((svcById(id) || {}).nameKey || '');
+  const svcName = (id) => { const s = svcById(id); return s ? (s.custom || M.t(s.nameKey || '')) : ''; };
   const priceOf = (id) => ((svcById(id) || {}).price || 0);
 
   const NAV = [
@@ -28,11 +28,8 @@
   let view = 'overview';
   let filter = 'all';
   let query = '';
-  let extraServices = [];
-  let extraStaff = [];
-
-  const services = () => D.SERVICES.concat(extraServices);
-  const team = () => D.STAFF.concat(extraStaff);
+  const services = () => D.SERVICES;
+  const team = () => D.STAFF;
 
   /* what a service's own deposit field says, in words */
   const depositMeta = (s) => {
@@ -323,7 +320,7 @@
         return '<div class="mitem' + (s.off ? ' is-off' : '') + '" data-open-svc="' + key + '" role="button" tabindex="0">' +
           '<div class="mitem__top">' +
           '<span class="svc__ico" style="width:38px;height:38px">' + icon(s.icon || 'scissors') + '</span>' +
-          '<div style="min-width:0"><div class="mitem__name">' + M.t(s.nameKey || '') + (s.custom ? ' · ' + UI.esc(s.custom) : '') + '</div>' +
+          '<div style="min-width:0"><div class="mitem__name">' + UI.esc(s.custom || M.t(s.nameKey || '')) + '</div>' +
           '<div class="mitem__meta num">' + s.min + ' ' + M.t('common.minutes') + ' · ' + M.formatMoney(s.price) + '</div></div>' +
           stateChip +
           '</div>' +
@@ -331,6 +328,7 @@
           '<span class="row gap-8">' +
           '<button class="btn btn--quiet btn--xs" data-edit-svc="' + key + '">تعديل</button>' +
           '<button class="btn btn--quiet btn--xs" data-toggle-svc="' + key + '">' + (s.off ? 'تفعيل' : 'إيقاف') + '</button>' +
+          '<button class="btn btn--quiet btn--xs" data-del-svc="' + UI.esc(key) + '" style="color:var(--danger)">حذف</button>' +
           '</span>' +
           '</div></div>';
       })
@@ -340,6 +338,22 @@
     );
     box.querySelectorAll('[data-open-svc]').forEach((c) =>
       c.addEventListener('click', () => editServiceModal(c.dataset.openSvc))
+    );
+    /* delete is two taps: the first arms the button, the second removes the row */
+    box.querySelectorAll('[data-del-svc]').forEach((b) =>
+      b.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const id = b.dataset.delSvc;
+        if (!b.dataset.armed) {
+          b.dataset.armed = '1';
+          b.textContent = 'تأكيد الحذف؟';
+          setTimeout(() => { if (b.dataset.armed) { delete b.dataset.armed; b.textContent = 'حذف'; } }, 4000);
+          return;
+        }
+        D.catalog.removeService(id);
+        renderServices();
+        UI.toast('اتحذفت الخدمة من القائمة ومن صفحة الحجز', 'gold');
+      })
     );
     box.querySelectorAll('[data-toggle-svc]').forEach((b) =>
       b.addEventListener('click', (ev) => {
@@ -373,11 +387,34 @@
           (s.services || []).map((id) => '<span class="chip" style="height:26px;font-size:.68rem">' + svcName(id) + '</span>').join('') +
           '</div>' +
           '<div class="mitem__foot"><span class="tiny muted">' + M.t('dash.team.today') + '</span>' +
+          '<span class="row gap-8" style="align-items:center">' +
           '<span class="tiny" style="color:' + (s.free ? 'var(--ok)' : 'var(--warn)') + '">' + M.t(s.free ? 'book.staff.free' : 'book.staff.busy') + '</span>' +
+          '<button class="btn btn--quiet btn--xs" data-edit-staff="' + UI.esc(s.id) + '">تعديل</button>' +
+          '<button class="btn btn--quiet btn--xs" data-del-staff="' + UI.esc(s.id) + '" style="color:var(--danger)">حذف</button>' +
+          '</span>' +
           '</div></div>'
         );
       })
       .join('');
+    box.querySelectorAll('[data-edit-staff]').forEach((b) =>
+      b.addEventListener('click', (ev) => { ev.stopPropagation(); editStaffModal(b.dataset.editStaff); })
+    );
+    box.querySelectorAll('[data-del-staff]').forEach((b) =>
+      b.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const id = b.dataset.delStaff;
+        if (!b.dataset.armed) {
+          b.dataset.armed = '1';
+          b.textContent = 'تأكيد الحذف؟';
+          setTimeout(() => { if (b.dataset.armed) { delete b.dataset.armed; b.textContent = 'حذف'; } }, 4000);
+          return;
+        }
+        D.catalog.removeStaff(id);
+        renderTeam();
+        renderKpis();
+        UI.toast('اتحذف الفني من الفريق ومن صفحة الحجز', 'gold');
+      })
+    );
   }
 
   /* ---------- whatsapp ---------- */
@@ -443,6 +480,9 @@
     if (cur) cur.value = M.currency;
     /* ---- deposits live on each service; this screen shows them and the one
        cancellation window that both cards on a service page read ---- */
+    renderHours();
+    renderTimeOff();
+    bindTimeOffForm();
     const win = $('#setDepositWindow');
     if (win) win.value = String((D.SALON.deposit && D.SALON.deposit.windowHours) || 24);
     const list = $('#depServiceList');
@@ -571,7 +611,7 @@
       const off = md.querySelector('#esState').value === 'off';
       const depMode = md.querySelector('#esDepMode').value;
       const depValue = Math.max(0, parseFloat(String(md.querySelector('#esDepVal').value).replace(/[^\d.]/g, '')) || 0);
-      if (name && name !== M.t(s.nameKey || '')) s.custom = name;
+      if (name && name !== svcName(key)) s.custom = name;
       s.price = price;
       s.min = min;
       s.off = off;
@@ -602,7 +642,16 @@
       if (!name) return;
       const price = parseFloat(String(md.querySelector('#nsPrice').value).replace(/[^\d.]/g, '')) || 0;
       const min = parseInt(md.querySelector('#nsMin').value, 10) || 30;
-      extraServices.push({ id: 'custom-' + Date.now(), nameKey: 'common.custom', custom: name, price, min, icon: 'scissors' });
+      D.catalog.addService({
+        id: 'custom-' + Date.now(),
+        nameKey: '',
+        custom: name,
+        price: price,
+        min: min,
+        icon: 'scissors',
+        off: false,
+        deposit: { mode: 'none', value: 0 }
+      });
       UI.closeOverlays();
       renderServices();
       UI.toast(M.t('dash.toast.added'), 'gold');
@@ -616,7 +665,7 @@
       '<div class="stack gap-16">' +
       '<div class="field"><label class="label">' + M.t('common.name') + '</label><input class="input" id="ntName"></div>' +
       '<div class="field"><label class="label">' + M.t('common.service') + '</label>' +
-      '<select class="select" id="ntSvc">' + D.SERVICES.map((s) => '<option value="' + s.id + '">' + M.t(s.nameKey) + '</option>').join('') + '</select></div>' +
+      '<div class="row gap-8 wrapflex" id="ntSvc">' + D.SERVICES.map((s) => '<label class="chip" style="cursor:pointer;gap:6px"><input type="checkbox" value="' + UI.esc(s.id) + '"> ' + UI.esc(s.custom || M.t(s.nameKey || '')) + '</label>').join('') + '</div></div>' +
       '<button class="btn btn--primary btn--block" id="ntSave">' + M.t('common.save') + '</button></div>'
     );
     const md = $('#modal');
@@ -624,17 +673,149 @@
     md.querySelector('#ntSave').addEventListener('click', () => {
       const name = md.querySelector('#ntName').value.trim();
       if (!name) return;
-      extraStaff.push({
+      const picked = Array.prototype.slice.call(md.querySelectorAll('#ntSvc input:checked')).map((i) => i.value);
+      if (!picked.length) { UI.toast('اختار خدمة واحدة على الأقل', 'gold'); return; }
+      D.catalog.addStaff({
         id: 'st-' + Date.now(),
         name,
         roleKey: 'role.barber',
-        services: [md.querySelector('#ntSvc').value],
+        services: picked,
         hue: Math.floor(Math.random() * 360),
-        free: true
+        free: true,
+        rating: 0,
+        reviews: 0
       });
       UI.closeOverlays();
       renderTeam();
+      renderKpis();
       UI.toast(M.t('dash.toast.added'), 'gold');
+    });
+  }
+
+  function editStaffModal(id) {
+    const s = staffById(id);
+    if (!s) return;
+    const roles = ['role.barber', 'role.skin', 'role.color', 'role.nails'];
+    UI.openModal(
+      '<div class="modal__head"><h3 class="h3">تعديل الفني</h3>' +
+      '<button class="icon-btn" data-close style="width:36px;height:36px">' + icon('x') + '</button></div>' +
+      '<div class="stack gap-16">' +
+      '<div class="field"><label class="label">' + M.t('common.name') + '</label><input class="input" id="etName" value="' + UI.esc(s.name) + '"></div>' +
+      '<div class="field"><label class="label">' + M.t('dash.team.role') + '</label>' +
+      '<select class="select" id="etRole">' + roles.map((r) => '<option value="' + r + '"' + (r === (s.roleKey || 'role.barber') ? ' selected' : '') + '>' + M.t(r) + '</option>').join('') + '</select></div>' +
+      '<div class="field"><label class="label">' + M.t('common.service') + '</label>' +
+      '<div class="row gap-8 wrapflex" id="etSvc">' + D.SERVICES.map((x) => '<label class="chip" style="cursor:pointer;gap:6px"><input type="checkbox" value="' + UI.esc(x.id) + '"' + ((s.services || []).indexOf(x.id) >= 0 ? ' checked' : '') + '> ' + UI.esc(x.custom || M.t(x.nameKey || '')) + '</label>').join('') + '</div></div>' +
+      '<button class="btn btn--primary btn--block" id="etSave">' + M.t('common.save') + '</button></div>'
+    );
+    const md = $('#modal');
+    md.querySelector('[data-close]').addEventListener('click', UI.closeOverlays);
+    md.querySelector('#etSave').addEventListener('click', () => {
+      const name = md.querySelector('#etName').value.trim();
+      if (!name) return;
+      const picked = Array.prototype.slice.call(md.querySelectorAll('#etSvc input:checked')).map((i) => i.value);
+      if (!picked.length) { UI.toast('اختار خدمة واحدة على الأقل', 'gold'); return; }
+      D.catalog.updateStaffRow(id, { name: name, roleKey: md.querySelector('#etRole').value, services: picked });
+      UI.closeOverlays();
+      renderTeam();
+      UI.toast(M.t('dash.toast.saved'), 'gold');
+    });
+  }
+
+  /* ---------- opening hours + time off ---------- */
+  const DAY_KEY = ['dash.day.sun', 'dash.day.mon', 'dash.day.tue', 'dash.day.wed', 'dash.day.thu', 'dash.day.fri', 'dash.day.sat'];
+
+  /* half-hour options, printed in the reader's language ("10:00 ص") */
+  function timeOptions(cur) {
+    const out = [];
+    for (let m = 6 * 60; m <= 23 * 60 + 30; m += 30) {
+      const t = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+      out.push('<option value="' + t + '"' + (t === cur ? ' selected' : '') + '>' + M.formatTime(t) + '</option>');
+    }
+    return out.join('');
+  }
+
+  function renderHours() {
+    const box = $('#hoursList');
+    if (!box) return;
+    const all = D.catalog.hoursAll();
+    box.innerHTML = Object.keys(all).map((k) => {
+      const h = all[k];
+      /* two lines per day so the row still fits a 390 phone */
+      return '<div data-day="' + k + '" style="padding:10px 0;border-bottom:1px solid var(--line)">' +
+        '<div class="row between" style="margin-bottom:6px">' +
+        '<span style="font-weight:600;font-size:.86rem">' + M.t(DAY_KEY[k]) + '</span>' +
+        '<span class="row gap-8" style="align-items:center">' +
+        '<span class="tiny muted">' + (h.closed ? M.t('dash.hours.closed') : '') + '</span>' +
+        '<label class="switch"><input type="checkbox" data-h-closed="' + k + '"' + (h.closed ? ' checked' : '') + '><span class="track"></span></label>' +
+        '</span></div>' +
+        '<div class="row gap-8" style="align-items:center">' +
+        '<select class="select num" data-h-open="' + k + '" style="max-width:120px;font-size:.82rem"' + (h.closed ? ' disabled' : '') + '>' + timeOptions(h.open) + '</select>' +
+        '<span class="tiny muted">—</span>' +
+        '<select class="select num" data-h-close="' + k + '" style="max-width:120px;font-size:.82rem"' + (h.closed ? ' disabled' : '') + '>' + timeOptions(h.close) + '</select>' +
+        '</div></div>';
+    }).join('');
+    if (!box.dataset.bound) {
+      box.dataset.bound = '1';
+      const save = () => {
+        const map = {};
+        box.querySelectorAll('[data-day]').forEach((row) => {
+          const k = row.dataset.day;
+          const closed = row.querySelector('[data-h-closed]').checked;
+          map[k] = {
+            closed: closed,
+            open: row.querySelector('[data-h-open]').value || '10:00',
+            close: row.querySelector('[data-h-close]').value || '22:00'
+          };
+        });
+        D.catalog.setHours(map);
+        renderHours();
+        UI.toast('اتحفظت ساعات العمل', 'gold');
+      };
+      box.addEventListener('change', (e) => {
+        const t = e.target;
+        if (t && (t.matches('[data-h-closed]') || t.matches('[data-h-open]') || t.matches('[data-h-close]'))) save();
+      });
+    }
+  }
+
+  function renderTimeOff() {
+    const box = $('#timeOffList');
+    if (!box) return;
+    const list = D.catalog.timeOffAll();
+    box.innerHTML = list.length
+      ? list.map((r) => {
+          const who = r.staff === 'all' ? 'كل الفريق' : staffName(r.staff);
+          return '<div class="dep-row" data-off="' + UI.esc(r.id) + '">' +
+            '<span class="dep-row__n">' + UI.esc(who) + '</span>' +
+            '<span class="dep-row__v num">' + UI.esc(r.day) + (r.note ? ' · ' + UI.esc(r.note) : '') + '</span>' +
+            '<button class="btn btn--quiet btn--xs" data-off-del="' + UI.esc(r.id) + '" style="color:var(--danger)">حذف</button></div>';
+        }).join('')
+      : '<p class="tiny muted" style="margin:6px 0">مفيش أيام إجازة مسجّلة. الفريق كله شغال في مواعيد العمل.</p>';
+    if (!box.dataset.bound) {
+      box.dataset.bound = '1';
+      box.addEventListener('click', (e) => {
+        const b = e.target.closest && e.target.closest('[data-off-del]');
+        if (!b) return;
+        D.catalog.removeTimeOff(b.dataset.offDel);
+        renderTimeOff();
+        UI.toast('اتشالت الإجازة، اليوم رجع متاح', 'gold');
+      });
+    }
+  }
+
+  function bindTimeOffForm() {
+    const sel = $('#offStaff');
+    const day = $('#offDate');
+    const add = $('#offAdd');
+    if (!sel || !add || sel.dataset.bound) return;
+    sel.dataset.bound = '1';
+    sel.innerHTML = '<option value="all">كل الفريق</option>' + D.STAFF.map((s) => '<option value="' + UI.esc(s.id) + '">' + UI.esc(s.name) + '</option>').join('');
+    if (day && !day.value) day.value = D.todayISO();
+    add.addEventListener('click', () => {
+      const d = (day && day.value) || D.todayISO();
+      D.catalog.addTimeOff({ staff: sel.value, day: d, note: '' });
+      renderTimeOff();
+      UI.toast('اتسجلت الإجازة، اليوم ده مش هيظهر للعميل', 'gold');
     });
   }
 

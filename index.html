@@ -487,7 +487,7 @@
               <div class="field">
                 <label class="label" data-i18n="common.phone">رقم الواتساب</label>
                 <div class="row gap-8">
-                  <select class="select" id="fDial" style="max-width:132px">
+                  <select class="select" id="fDial" dir="ltr" style="max-width:132px;text-align:center">
                     <option value="+965">+965 KW</option>
                     <option value="+966">+966 SA</option>
                     <option value="+973">+973 BH</option>
@@ -534,6 +534,7 @@
                 <button class="btn btn--ghost btn--sm" id="btnIcs"><svg style="width:15px;height:15px"><use href="#i-calendar"/></svg><span data-i18n="book.success.addcal">أضف للتقويم</span></button>
                 <a class="btn btn--primary btn--sm" id="btnWaConfirm" target="_blank" rel="noopener"><svg style="width:15px;height:15px"><use href="#i-whatsapp"/></svg><span data-i18n="book.success.whatsapp">أرسل التأكيد</span></a>
                 <a class="btn btn--ghost btn--sm" data-route="#/dashboard" data-i18n="book.success.dash">شوف في اللوحة</a>
+                <a class="btn btn--ghost btn--sm" data-route="#/manage" id="btnManage" data-i18n="manage.short">إدارة الحجز</a>
                 <button class="btn btn--quiet btn--sm" id="btnAgain" data-i18n="book.success.again">احجز موعد تاني</button>
               </div>
             </div>
@@ -572,6 +573,20 @@
 <!-- ==================== DASHBOARD ==================== -->
 <div id="view-service" hidden>
   <div class="svc-page" id="svcPage"></div>
+</div>
+
+<!-- ==================== MANAGE A BOOKING (customer side) ==================== -->
+<div id="view-manage" hidden>
+  <div class="wrap" style="max-width:720px;padding-block:44px 90px">
+    <a class="btn btn--ghost btn--sm" data-route="#/" data-i18n="manage.home">رجوع للرئيسية</a>
+    <h1 class="h2" style="margin-block:20px 8px" data-i18n="manage.title">إدارة حجزك</h1>
+    <p class="muted small" style="margin-bottom:22px" data-i18n="manage.sub">دخل رقم الحجز اللي وصلك بعد الحجز، وتقدر تلغي أو تغيّر الموعد.</p>
+    <div class="row gap-8 wrapflex" style="margin-bottom:20px">
+      <input class="input num" id="mgRef" placeholder="MAWID-000000" dir="ltr" style="max-width:220px" autocomplete="off">
+      <button class="btn btn--primary" id="mgFind" data-i18n="manage.find">دوّر على الحجز</button>
+    </div>
+    <div id="mgOut"></div>
+  </div>
 </div>
 
 <div id="view-dash" hidden>
@@ -791,6 +806,20 @@
             </div>
           </div>
           <div class="panel">
+            <div class="panel__t" style="margin-bottom:6px">ساعات العمل</div>
+            <div class="panel__s" style="margin-bottom:14px">أوقات الفتح والقفل لكل يوم. أي يوم مقفول مش هيظهر للعميل في الحجز.</div>
+            <div id="hoursList"></div>
+            <hr class="divider">
+            <div class="panel__t" style="margin-bottom:6px">أيام الإجازة</div>
+            <div class="panel__s" style="margin-bottom:14px">إجازة لفني معين أو لكل الفريق تقفل المواعيد في اليوم ده.</div>
+            <div class="row gap-8 wrapflex" style="margin-bottom:12px">
+              <select class="select" id="offStaff" style="max-width:170px"></select>
+              <input class="input num" type="date" id="offDate" style="max-width:170px">
+              <button class="btn btn--primary btn--sm" id="offAdd">أضف إجازة</button>
+            </div>
+            <div id="timeOffList"></div>
+          </div>
+          <div class="panel">
             <div class="panel__t" style="margin-bottom:16px" data-i18n="dash.settings.lang">اللغة</div>
             <div class="set-row">
               <div>
@@ -834,5 +863,6 @@
 <script src="assets/service.js"></script>
 <script src="assets/book.js"></script>
 <script src="assets/dash.js"></script>
+<script src="assets/manage.js"></script>
 </body>
 </html>

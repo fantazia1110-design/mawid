@@ -94,6 +94,7 @@
     }
   }
   function formatTime(hhmm) {
+    if (!hhmm || typeof hhmm !== 'string' || hhmm.indexOf(':') < 0) return '';
     const [h, m] = hhmm.split(':').map(Number);
     const d = new Date();
     d.setHours(h, m, 0, 0);
