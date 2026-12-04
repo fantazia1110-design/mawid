@@ -251,7 +251,7 @@
           (b) =>
             '<tr data-booking="' + b.id + '" style="cursor:pointer">' +
             '<td><div class="who"><span class="avatar avatar--sm">' + UI.esc(b.customer.slice(0, 1)) + '</span>' +
-            '<div><div style="font-weight:600">' + UI.esc(b.customer) + '</div><div class="tiny muted num">' + UI.esc(b.phone) + '</div></div></div></td>' +
+            '<div><div style="font-weight:600">' + UI.esc(b.customer) + '</div><div class="tiny muted num">' + UI.bidi(b.phone) + '</div></div></div></td>' +
             '<td>' + svcName(b.service) + '</td>' +
             '<td>' + staffName(b.staff) + '</td>' +
             '<td class="num">' + M.formatDate(new Date(b.day + 'T12:00:00'), 'short') + '</td>' +
@@ -349,7 +349,7 @@
       date: b.day ? M.formatDate(new Date(b.day + 'T12:00:00')) : '—',
       time: b.time ? M.formatTime(b.time) : '—',
       service: b.service ? svcName(b.service) : '—',
-      ref: b.id || 'MAWID-000000'
+      ref: UI.ltrText(b.id || 'MAWID-000000')
     };
   }
 
@@ -467,8 +467,8 @@
       '<div class="row gap-12">' +
       '<span class="avatar avatar--lg">' + UI.esc(b.customer.slice(0, 1)) + '</span>' +
       '<div><div class="h4">' + UI.esc(b.customer) + '</div>' +
-      '<div class="small muted num">' + UI.esc(b.phone) + '</div>' +
-      '<div class="tiny muted" style="margin-top:4px">' + M.t('book.success.code') + ': <span class="num">' + UI.esc(b.id) + '</span></div></div>' +
+      '<div class="small muted num">' + UI.bidi(b.phone) + '</div>' +
+      '<div class="tiny muted" style="margin-top:4px">' + M.t('book.success.code') + ': <span class="num">' + UI.bidi(b.id) + '</span></div></div>' +
       '</div></div>' +
       '<div class="detail__body">' +
       rows.map((r) => '<div class="detail__row"><span class="k">' + M.t(r[0]) + '</span><span class="num">' + UI.esc(r[1]) + '</span></div>').join('') +

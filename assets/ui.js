@@ -296,7 +296,18 @@
     window.dispatchEvent(new CustomEvent('mawid:ready'));
   }
 
-  window.UI = { $, $$, icon, esc, toast, openDrawer, openModal, closeOverlays, initReveal, refreshPrices, applyRoute };
+  /* A phone number or a booking reference is a Latin run printed inside an
+     RTL paragraph: without isolation the leading "+" resolves to the
+     paragraph direction and jumps to the visual end. Every place we print
+     one goes through bidi() (HTML) or ltrText() (plain text). */
+  function bidi(text) {
+    return '<bdi dir="ltr" style="unicode-bidi:isolate">' + esc(text == null ? '' : text) + '</bdi>';
+  }
+  function ltrText(text) {
+    return '\u2066' + (text == null ? '' : String(text)) + '\u2069';
+  }
+
+  window.UI = { $, $$, icon, esc, bidi, ltrText, toast, openDrawer, openModal, closeOverlays, initReveal, refreshPrices, applyRoute };
   window.MAWID_ROUTER = { setRoute, current: () => routeHash };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

@@ -253,7 +253,7 @@
       M.t('book.sum.date') + ': ' + date + '\n' +
       M.t('book.sum.time') + ': ' + M.formatTime(b.time) + '\n' +
       (b.deposit ? M.t('book.pay.deposit_t') + ': ' + M.formatMoney(b.deposit) : M.t('book.pay.nodeposit_t')) + '\n' +
-      M.t('book.success.code') + ': ' + b.id
+      M.t('book.success.code') + ': ' + UI.ltrText(b.id)
     );
   }
 
@@ -266,7 +266,7 @@
       'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MAWID//Booking//EN', 'BEGIN:VEVENT',
       'UID:' + b.id + '@mawid', 'DTSTAMP:' + fmt(new Date()), 'DTSTART:' + fmt(start), 'DTEND:' + fmt(end),
       'SUMMARY:' + M.t(svc.nameKey) + ' — ' + M.t('salon.name'),
-      'DESCRIPTION:' + M.t('book.success.code') + ' ' + b.id,
+      'DESCRIPTION:' + M.t('book.success.code') + ' ' + UI.ltrText(b.id),
       'LOCATION:' + M.t('salon.branch'),
       'END:VEVENT', 'END:VCALENDAR'
     ].join('\r\n');
@@ -309,7 +309,7 @@
     state.ref = b;
 
     const refEl = $('#bookingRef');
-    if (refEl) refEl.textContent = b.id;
+    if (refEl) { refEl.innerHTML = UI.bidi(b.id); }
     const wa = $('#btnWaConfirm');
     if (wa) wa.href = waLink(D.SALON.phone, confirmationText(b));
     const ics = $('#btnIcs');
