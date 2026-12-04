@@ -134,6 +134,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 .num{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 bdi[dir="ltr"]{unicode-bidi:isolate;direction:ltr;display:inline}
+input[dir="ltr"]{unicode-bidi:isolate;text-align:start}
 .eyebrow{
   display:inline-flex;align-items:center;gap:.55rem;
   font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;

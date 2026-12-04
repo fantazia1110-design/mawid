@@ -296,10 +296,10 @@
     window.dispatchEvent(new CustomEvent('mawid:ready'));
   }
 
-  /* A phone number or a booking reference is a Latin run printed inside an
-     RTL paragraph: without isolation the leading "+" resolves to the
-     paragraph direction and jumps to the visual end. Every place we print
-     one goes through bidi() (HTML) or ltrText() (plain text). */
+  /* A phone number or booking reference is a Latin run printed inside an RTL
+     paragraph: without isolation the leading "+" resolves to the paragraph
+     direction and jumps to the visual end. Everything that prints one goes
+     through bidi() (HTML) or ltrText() (plain text). */
   function bidi(text) {
     return '<bdi dir="ltr" style="unicode-bidi:isolate">' + esc(text == null ? '' : text) + '</bdi>';
   }

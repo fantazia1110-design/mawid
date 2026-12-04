@@ -69,7 +69,7 @@
   }
   function payFaq(s) {
     if (!depositFor(s)) return 'لأ، مفيش دفع أونلاين. الحجز من غير أي مبلغ، وتدفع كامل في الصالون.';
-    return 'الدفع الأونلاين لسه مش مفعّل في النسخة التجريبية، مفيش بوابة دفع ولا كي نت.';
+    return 'الدفع في الصالون، إلا العربون (' + M.formatMoney(depositFor(s)) + '): بيظهر قبل التأكيد وبيتخصم من قيمة الخدمة. الدفع الأونلاين لسه مش مفعّل في النسخة التجريبية، مفيش بوابة دفع ولا كي نت.';
   }
 
   function staffCard(p) {
@@ -156,7 +156,7 @@
             '<div class="svc-page__label">الصالون</div>' +
             '<div class="svc-hours__row"><span>مواعيد العمل</span><b class="num">من ' + esc(D.SALON.open) + ' إلى ' + esc(D.SALON.close) + '</b></div>' +
             '<div class="svc-hours__row"><span>الفرع</span><b>' + esc(M.t(D.SALON.branchKey)) + '</b></div>' +
-            '<div class="svc-hours__row"><span>للاستفسار</span><b class="num" dir="ltr" style="unicode-bidi:isolate">' + esc(D.SALON.phone) + '</b></div>' +
+            '<div class="svc-hours__row"><span>للاستفسار</span><b class="num" dir="ltr">' + esc(D.SALON.phone) + '</b></div>' +
           '</div>' +
         '</aside>' +
       '</div>';

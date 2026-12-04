@@ -105,7 +105,7 @@
         name_ph: 'Full name', phone_ph: 'e.g. 5000 1234', notes: 'Notes for the salon',
         notes_ph: 'e.g. I prefer a quiet appointment', deposit: 'Pay a deposit', deposit_d: 'Comes off the service price and reduces no-shows.'
       },
-      pay: { deposit_t: 'Deposit', deposit_d: 'Deducted from the service price on the day.', policy: 'Cancel {h} hours before and the full deposit goes back to the same payment method.', btn: 'Pay the deposit', placeholder: 'Payment is a switchable placeholder in this demo: no gateway connected, no KNet.', nodeposit_t: 'No payment', nodeposit_d: 'This booking needs no payment. The deposit is off in the salon settings.' },
+      pay: { deposit_t: 'Deposit', deposit_d: 'Deducted from the service price on the day.', policy: 'Cancel {h} hours before and the full deposit goes back to the same payment method.', btn: 'Pay the deposit', placeholder: 'Payment is a switchable placeholder in this demo: no gateway connected, no KNet.', nodeposit_t: 'No payment', nodeposit_d: 'This service takes no deposit, so the booking needs no payment.' },
       sum: { title: 'Booking summary', service: 'Service', staff: 'Stylist', date: 'Date', time: 'Time', duration: 'Duration', deposit: 'Deposit', total: 'Total', due: 'Due at the salon', empty: 'No service selected yet' },
       btn: { continue: 'Continue', confirm: 'Confirm booking', back: 'Back' },
       success: { title: 'Your appointment is booked', sub: 'The confirmation went to WhatsApp, and a reminder will follow before your visit.', code: 'Booking ref', addcal: 'Add to calendar', whatsapp: 'Send confirmation on WhatsApp', again: 'Book another', dash: 'See it in the dashboard' },
