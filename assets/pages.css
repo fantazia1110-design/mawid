@@ -609,3 +609,18 @@
 .dep-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .dep-row__n{flex:1;min-width:0;font-size:.84rem}
 .dep-row__v{font-size:.78rem;color:var(--text-2);white-space:nowrap}
+
+/* bookings as cards on phones: no horizontal scroll, one card per booking */
+.bookings-cards{display:none;gap:10px}
+.bcard{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.02);cursor:pointer}
+.bcard__top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bcard__who{flex:1;min-width:0}
+.bcard__name{font-weight:600;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bcard__rows{display:grid;gap:7px}
+.bcard__row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.82rem}
+.bcard__row .k{color:var(--muted);font-size:.78rem}
+.bcard__row .v{text-align:end}
+@media (max-width:720px){
+  .bookings-table{display:none}
+  .bookings-cards{display:grid}
+}

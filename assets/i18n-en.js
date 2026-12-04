@@ -118,7 +118,7 @@
       chart: { title: 'Revenue, last 7 days', sub: 'In the selected currency' },
       today: { title: "Today's appointments", sub: 'Sorted by time', empty: 'No appointments today' },
       cal: { title: "Today's calendar", sub: 'One column per stylist', hint: 'Tap any appointment for details' },
-      bookings: { title: 'All bookings', sub: 'Tap a row for details', empty: 'No bookings match this filter' },
+      bookings: { title: 'All bookings', sub: 'Tap a row for details', empty: 'No bookings match this filter', dep: 'Deposit', nodep: 'No deposit' },
       filter: { all: 'All', confirmed: 'Confirmed', pending: 'Awaiting deposit', done: 'Completed', cancelled: 'Cancelled' },
       status: { confirmed: 'Confirmed', pending: 'Awaiting deposit', done: 'Completed', cancelled: 'Cancelled' },
       services: { title: 'Services', sub: 'Prices can change any time', add: 'New service', active: 'Active', inactive: 'Paused' },

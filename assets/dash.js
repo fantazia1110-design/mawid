@@ -246,8 +246,10 @@
           svcName(b.service).toLowerCase().includes(q)
       );
     }
+    const cards = $('#bookingsCards');
     if (!list.length) {
       table.innerHTML = '<tr><td><p class="small muted" style="padding:20px 0">' + M.t('dash.bookings.empty') + '</p></td></tr>';
+      if (cards) cards.innerHTML = '<p class="small muted" style="padding:8px 0">' + M.t('dash.bookings.empty') + '</p>';
       return;
     }
     table.innerHTML =
@@ -274,6 +276,38 @@
     table.querySelectorAll('[data-booking]').forEach((r) =>
       r.addEventListener('click', () => openBooking(r.dataset.booking))
     );
+
+    /* the same bookings as cards, shown on phones instead of the wide table */
+    if (cards) {
+      const row = (k, v) =>
+        '<div class="bcard__row"><span class="k">' + M.t(k) + '</span><span class="v num">' + v + '</span></div>';
+      cards.innerHTML = list
+        .map(
+          (b) =>
+            '<div class="bcard" data-booking="' + b.id + '" role="button" tabindex="0">' +
+            '<div class="bcard__top">' +
+            '<span class="avatar avatar--sm">' + UI.esc(b.customer.slice(0, 1)) + '</span>' +
+            '<div class="bcard__who"><div class="bcard__name">' + UI.esc(b.customer) + '</div>' +
+            '<div class="tiny muted num">' + UI.bidi(b.phone) + '</div></div>' +
+            '<span class="chip ' + STATUS_CLASS[b.status] + '">' + M.t('dash.status.' + b.status) + '</span>' +
+            '</div>' +
+            '<div class="bcard__rows">' +
+            row('common.service', svcName(b.service)) +
+            row('common.staff', staffName(b.staff)) +
+            row('common.date', M.formatDate(new Date(b.day + 'T12:00:00'), 'short') + ' · ' + M.formatTime(b.time)) +
+            row('common.price', M.formatMoney(priceOf(b.service))) +
+            '<div class="bcard__row"><span class="k">' + M.t('dash.bookings.dep') + '</span>' +
+            (b.deposit
+              ? '<span class="chip chip--ok num">' + M.formatMoney(b.deposit) + '</span>'
+              : '<span class="chip num">' + M.t('dash.bookings.nodep') + '</span>') +
+            '</div>' +
+            '</div></div>'
+        )
+        .join('');
+      cards.querySelectorAll('[data-booking]').forEach((c) =>
+        c.addEventListener('click', () => openBooking(c.dataset.booking))
+      );
+    }
   }
 
   /* ---------- services ---------- */
