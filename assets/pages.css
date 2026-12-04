@@ -6,12 +6,12 @@
 .hero{position:relative;padding-block:clamp(40px,6vw,84px) clamp(48px,7vw,96px);overflow:hidden}
 .hero__grid{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(28px,4vw,64px);align-items:center}
 .hero__copy{max-width:640px}
-.hero h1{margin-block:22px 20px}
-.hero h1 .line{display:block;overflow:hidden}
-.hero h1 .line span{display:block;transform:translateY(110%);animation:heroLine 1.1s var(--ease) forwards}
+.hero h1{margin-block:22px 20px;line-height:1.3}
+.hero h1 .line{display:block}
+.hero h1 .line span{display:block;opacity:0;transform:translateY(.35em);animation:heroLine 1.1s var(--ease) forwards}
 .hero h1 .line:nth-child(2) span{animation-delay:.1s}
 .hero h1 .line:nth-child(3) span{animation-delay:.2s}
-@keyframes heroLine{to{transform:none}}
+@keyframes heroLine{to{opacity:1;transform:none}}
 .hero__lede{max-width:520px;margin-bottom:30px}
 .hero__cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .hero__meta{display:flex;align-items:center;gap:22px;margin-top:34px;flex-wrap:wrap;color:var(--muted);font-size:.82rem}
