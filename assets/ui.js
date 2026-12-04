@@ -41,7 +41,7 @@
     Object.keys(views).forEach((k) => {
       if (views[k]) views[k].hidden = k !== r;
     });
-    document.body.dataset.route = r;
+    document.body.dataset.currentRoute = r;
     window.scrollTo({ top: 0, behavior: 'instant' in document.body.style ? 'instant' : 'auto' });
     window.dispatchEvent(new CustomEvent('mawid:route', { detail: { route: r } }));
   }
@@ -54,7 +54,7 @@
   document.addEventListener('click', (e) => {
     const t = e.target;
     if (!t || !t.closest) return;
-    const r = t.closest('[data-route]');
+    const r = t.closest('[data-route]:not(body)');
     if (r) {
       e.preventDefault();
       e.stopPropagation();
