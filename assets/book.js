@@ -58,7 +58,9 @@
   function renderServices() {
     const box = $('#svcGrid');
     if (!box) return;
-    box.innerHTML = D.SERVICES.map(
+    const bookable = D.SERVICES.filter((x) => !x.off);
+    if (state.service && !bookable.some((x) => x.id === state.service)) state.service = null;
+    box.innerHTML = bookable.map(
       (s) =>
         '<button class="svc' + (state.service === s.id ? ' is-on' : '') + '" type="button" data-svc="' + s.id + '">' +
         '<span class="svc__ico">' + icon(s.icon) + '</span>' +
@@ -366,6 +368,10 @@
 
   let inited = false;
   function boot() {
+    if (window.MAWID_PENDING_SVC) {
+      state.service = window.MAWID_PENDING_SVC;
+      window.MAWID_PENDING_SVC = null;
+    }
     if (!inited) { init(); inited = true; }
     else { renderServices(); renderStaff(); renderDates(); renderSlots(); renderStepper(); renderSummary(); }
   }

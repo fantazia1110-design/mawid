@@ -137,7 +137,7 @@
                 <div class="phone__title" data-i18n="landing.phone.title">صالون لَمْسة</div>
                 <div class="phone__sub" data-i18n="landing.phone.sub">فرع السالمية · مفتوح الآن</div>
               </div>
-              <div class="mini-svc">
+              <div class="mini-svc" data-route="#/book" role="button" tabindex="0" style="cursor:pointer">
                 <span class="mini-svc__ico"><svg><use href="#i-scissors"/></svg></span>
                 <span>
                   <span class="mini-svc__name" data-i18n="landing.phone.svc1">قص وتصفيف</span>
@@ -272,6 +272,16 @@
 </section>
 
 <!-- pricing -->
+    <section class="section" id="services-home">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="section__t" data-i18n="book.svc.title">اختار الخدمة</h2>
+          <p class="section__d" data-i18n="book.svc.sub">كل خدمة بسعرها ومدتها، والحجز في ٣ خطوات.</p>
+        </div>
+        <div class="svc-grid" id="homeServices"></div>
+      </div>
+    </section>
+
 <section class="section" id="pricing">
   <div class="wrap">
     <div class="section-head" data-reveal>
@@ -560,6 +570,10 @@
 </div>
 
 <!-- ==================== DASHBOARD ==================== -->
+<div id="view-service" hidden>
+  <div class="svc-page" id="svcPage"></div>
+</div>
+
 <div id="view-dash" hidden>
   <div class="dash">
     <aside class="side" id="side">
@@ -840,6 +854,7 @@
 <script src="assets/data.js"></script>
 <script src="assets/ui.js"></script>
 <script src="assets/landing.js"></script>
+<script src="assets/service.js"></script>
 <script src="assets/book.js"></script>
 <script src="assets/dash.js"></script>
 </body>

@@ -11,7 +11,7 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /* ---------- routing ---------- */
-  const views = { landing: $('#view-landing'), book: $('#view-book'), dash: $('#view-dash') };
+  const views = { landing: $('#view-landing'), book: $('#view-book'), service: $('#view-service'), dash: $('#view-dash') };
 
   /* The hosted wrapper can serve this page inside a frame whose URL carries a
      short-lived token, so we never rely on the browser to navigate: the route
@@ -31,6 +31,7 @@
 
   function currentRoute() {
     const h = routeHash || '#/';
+    if (h.startsWith('#/service')) return 'service';
     if (h.startsWith('#/book')) return 'book';
     if (h.startsWith('#/dashboard')) return 'dash';
     return 'landing';
@@ -41,9 +42,11 @@
     Object.keys(views).forEach((k) => {
       if (views[k]) views[k].hidden = k !== r;
     });
+    /* data-route belongs to real navigation links only: putting it on <body>
+       made every click look like a route link (closest matched the body) */
     document.body.dataset.currentRoute = r;
     window.scrollTo({ top: 0, behavior: 'instant' in document.body.style ? 'instant' : 'auto' });
-    window.dispatchEvent(new CustomEvent('mawid:route', { detail: { route: r } }));
+    window.dispatchEvent(new CustomEvent('mawid:route', { detail: { route: r, href: routeHash } }));
   }
 
   window.addEventListener('hashchange', () => setRoute(location.hash));
@@ -294,6 +297,7 @@
   }
 
   window.UI = { $, $$, icon, esc, toast, openDrawer, openModal, closeOverlays, initReveal, refreshPrices, applyRoute };
+  window.MAWID_ROUTER = { setRoute, current: () => routeHash };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

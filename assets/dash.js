@@ -272,28 +272,40 @@
     const box = $('#servicesGrid');
     if (!box) return;
     box.innerHTML = services()
-      .map(
-        (s) =>
-          '<div class="mitem">' +
+      .map((s) => {
+        const key = s.id || s.nameKey;
+        /* one state, one word: green "مفعّلة" or red "موقوفة" - never both */
+        const stateWord = s.off ? 'موقوفة' : 'مفعّلة';
+        const stateChip = '<span class="chip ' + (s.off ? 'chip--danger' : 'chip--ok') + '" style="margin-inline-start:auto;font-size:.68rem">' + stateWord + '</span>';
+        return '<div class="mitem' + (s.off ? ' is-off' : '') + '" data-open-svc="' + key + '" role="button" tabindex="0">' +
           '<div class="mitem__top">' +
           '<span class="svc__ico" style="width:38px;height:38px">' + icon(s.icon || 'scissors') + '</span>' +
           '<div style="min-width:0"><div class="mitem__name">' + M.t(s.nameKey || '') + (s.custom ? ' · ' + UI.esc(s.custom) : '') + '</div>' +
-          '<div class="mitem__meta num">' + s.min + ' ' + M.t('common.minutes') + '</div></div>' +
-          '<span class="chip ' + (s.off ? 'chip--danger' : 'chip--ok') + '" style="margin-inline-start:auto;font-size:.68rem">' +
-          M.t(s.off ? 'dash.services.inactive' : 'dash.services.active') + '</span>' +
+          '<div class="mitem__meta num">' + s.min + ' ' + M.t('common.minutes') + ' · ' + M.formatMoney(s.price) + '</div></div>' +
+          stateChip +
           '</div>' +
           '<div class="mitem__foot"><span class="mitem__price num">' + M.formatMoney(s.price) + '</span>' +
-          '<button class="btn btn--quiet btn--xs" data-toggle-svc="' + (s.id || s.nameKey) + '">' + M.t(s.off ? 'dash.services.active' : 'dash.services.inactive') + '</button>' +
-          '</div></div>'
-      )
+          '<span class="row gap-8">' +
+          '<button class="btn btn--quiet btn--xs" data-edit-svc="' + key + '">تعديل</button>' +
+          '<button class="btn btn--quiet btn--xs" data-toggle-svc="' + key + '">' + (s.off ? 'تفعيل' : 'إيقاف') + '</button>' +
+          '</span>' +
+          '</div></div>';
+      })
       .join('');
+    box.querySelectorAll('[data-edit-svc]').forEach((b) =>
+      b.addEventListener('click', (ev) => { ev.stopPropagation(); editServiceModal(b.dataset.editSvc); })
+    );
+    box.querySelectorAll('[data-open-svc]').forEach((c) =>
+      c.addEventListener('click', () => editServiceModal(c.dataset.openSvc))
+    );
     box.querySelectorAll('[data-toggle-svc]').forEach((b) =>
-      b.addEventListener('click', () => {
+      b.addEventListener('click', (ev) => {
+        ev.stopPropagation();
         const id = b.dataset.toggleSvc;
         const target = services().find((s) => (s.id || s.nameKey) === id);
         if (target) target.off = !target.off;
         renderServices();
-        UI.toast(M.t('dash.toast.saved'));
+        UI.toast(target && target.off ? 'اتوقفت الخدمة ومش هتظهر للعميل' : 'اتفعّلت الخدمة وبقت متاحة للعميل', 'gold');
       })
     );
   }
@@ -479,6 +491,43 @@
         renderNav();
       })
     );
+  }
+
+  /* ---------- edit one service ---------- */
+  function editServiceModal(key) {
+    const s = services().find((x) => (x.id || x.nameKey) === key);
+    if (!s) return;
+    UI.openModal(
+      '<div class="modal__head"><h3 class="h3">تعديل الخدمة</h3>' +
+      '<button class="icon-btn" data-close style="width:36px;height:36px">' + icon('x') + '</button></div>' +
+      '<div class="stack gap-16">' +
+      '<div class="field"><label class="label">' + M.t('common.name') + '</label>' +
+      '<input class="input" id="esName" value="' + UI.esc(s.custom || M.t(s.nameKey || '')) + '"></div>' +
+      '<div class="row gap-12"><div class="field" style="flex:1"><label class="label">' + M.t('common.price') + ' (' + M.currency + ')</label>' +
+      '<input class="input num" id="esPrice" dir="ltr" value="' + Number(s.price).toFixed(3) + '"></div>' +
+      '<div class="field" style="flex:1"><label class="label">' + M.t('common.minutes') + '</label>' +
+      '<input class="input num" id="esMin" dir="ltr" value="' + s.min + '"></div></div>' +
+      '<div class="field"><label class="label">الحالة</label>' +
+      '<select class="select" id="esState"><option value="on"' + (s.off ? '' : ' selected') + '>مفعّلة - تظهر للعميل</option>' +
+      '<option value="off"' + (s.off ? ' selected' : '') + '>موقوفة - متظهرش للعميل</option></select></div>' +
+      '<button class="btn btn--primary btn--block" id="esSave">' + M.t('common.save') + '</button></div>'
+    );
+    const md = $('#modal');
+    md.querySelector('[data-close]').addEventListener('click', UI.closeOverlays);
+    md.querySelector('#esSave').addEventListener('click', () => {
+      const name = md.querySelector('#esName').value.trim();
+      const price = parseFloat(String(md.querySelector('#esPrice').value).replace(/[^\d.]/g, '')) || 0;
+      const min = parseInt(md.querySelector('#esMin').value, 10) || s.min;
+      const off = md.querySelector('#esState').value === 'off';
+      if (name && name !== M.t(s.nameKey || '')) s.custom = name;
+      s.price = price;
+      s.min = min;
+      s.off = off;
+      UI.closeOverlays();
+      renderServices();
+      try { window.MAWID_SERVICE_PAGE && window.MAWID_SERVICE_PAGE.renderHome(); } catch (e) {}
+      UI.toast('اتحفظت الخدمة', 'ok');
+    });
   }
 
   /* ---------- add modals ---------- */

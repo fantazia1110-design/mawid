@@ -47,7 +47,10 @@
   --sh-gold:0 24px 70px -28px rgba(217,179,108,.55);
   --sh-gold-sm:0 10px 30px -14px rgba(217,179,108,.55);
 
-  --font-display:'IBM Plex Sans Arabic','Noto Kufi Arabic',system-ui,sans-serif,'Reem Kufi';
+  /* Arabic first: Reem Kufi renders with broken glyph advance at display sizes
+     (letters stack on top of each other), so headings use the Arabic face the
+     app already loads */
+  --font-display:'IBM Plex Sans Arabic','Noto Kufi Arabic','Segoe UI',system-ui,sans-serif;
   --font-body:'IBM Plex Sans Arabic','Noto Sans Arabic','Segoe UI',system-ui,sans-serif;
   --font-num:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif;
 
@@ -77,7 +80,7 @@ img,svg,video{display:block;max-width:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer}
 a{color:inherit;text-decoration:none}
-h1,h2,h3,h4,h5{margin:0;font-family:var(--font-display);font-weight:600;line-height:1.3;letter-spacing:0}
+h1,h2,h3,h4,h5{margin:0;font-family:var(--font-display);font-weight:700;line-height:1.34;letter-spacing:normal}
 p{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
 :focus-visible{outline:2px solid var(--gold-2);outline-offset:3px;border-radius:6px}
@@ -115,11 +118,11 @@ ul,ol{margin:0;padding:0;list-style:none}
 #app{position:relative;z-index:2}
 
 /* ---------- typography ---------- */
-.display{font-family:var(--font-display);font-weight:600;letter-spacing:-.01em}
-.h1{font-size:clamp(2.4rem,5.4vw,4.35rem);line-height:1.08;font-weight:600}
-.h2{font-size:clamp(1.75rem,3.3vw,2.85rem);line-height:1.16}
-.h3{font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.3}
-.h4{font-size:1.06rem;line-height:1.35;font-weight:600}
+.display{font-family:var(--font-display);font-weight:700;letter-spacing:normal;line-height:1.3}
+.h1{font-size:clamp(2.4rem,5.4vw,4.35rem);line-height:1.34;font-weight:700;letter-spacing:normal}
+.h2{font-size:clamp(1.75rem,3.3vw,2.85rem);line-height:1.3;font-weight:700;letter-spacing:normal}
+.h3{font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.4;letter-spacing:normal}
+.h4{font-size:1.06rem;line-height:1.45;font-weight:600;letter-spacing:normal}
 .lede{font-size:clamp(1rem,1.25vw,1.15rem);color:var(--text-2);line-height:1.85;font-weight:300}
 .small{font-size:.83rem}
 .tiny{font-size:.74rem}
