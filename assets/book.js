@@ -94,6 +94,10 @@
     const box = $('#staffGrid');
     if (!box) return;
     const list = D.STAFF.filter((s) => !state.service || s.services.includes(state.service));
+    if (!list.length) {
+      box.innerHTML = '<p class="small muted" style="padding:18px 4px">' + M.t('book.staff.empty') + '</p>';
+      return;
+    }
     box.innerHTML = list
       .map(
         (s) =>

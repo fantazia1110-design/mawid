@@ -99,7 +99,7 @@
       head: { title: 'Book your appointment', sub: 'Pick a service, a stylist and a time. Confirmation arrives on WhatsApp.' },
       steps: { service: 'Service', staff: 'Stylist', time: 'Time', confirm: 'Confirm' },
       svc: { empty: 'No services are bookable right now. The salon is updating them, try again shortly.', title: 'What are you booking?', sub: 'One service per booking.' },
-      staff: { title: 'Who would you like?', sub: 'Each stylist has their own services and hours.', free: 'Available today', busy: 'Busy' },
+      staff: { empty: 'No stylist offers this service right now. Try another service.', title: 'Who would you like?', sub: 'Each stylist has their own services and hours.', free: 'Available today', busy: 'Busy' },
       time: { closed: 'The salon is closed that day. Try another day.', empty: 'No times left on this day. Try another day or another stylist.', title: 'When suits you?', sub: 'Only open slots are shown.', morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', taken: 'Booked' },
       confirm: { title: 'Last step', sub: 'We only need this to confirm.' },
       form: {
