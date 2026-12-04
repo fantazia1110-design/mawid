@@ -39,22 +39,9 @@
 
   const listeners = new Set();
 
-  /* ---------- numerals: ONE global setting ----------
-     'arab' = ٠١٢٣٤٥٦٧٨٩ for money, durations, dates and counts.
-     Money/dates/times go through Intl with this numbering system;
-     plain numbers go through num()/toDigits(); localizeDigits() sweeps
-     static copy and any render path that forgot. */
-  const NUMERALS = 'arab';
-  const AR_DIGITS = ['\u0660','\u0661','\u0662','\u0663','\u0664','\u0665','\u0666','\u0667','\u0668','\u0669'];
-  function toDigits(str) {
-    if (NUMERALS !== 'arab') return String(str);
-    return String(str).replace(/[0-9]/g, (d) => AR_DIGITS[+d]);
-  }
-  function num(n) { return toDigits(String(n)); }
-
   function localeOf(lang) {
     const map = { ar: 'ar-KW', en: 'en-US', hi: 'hi-IN', ur: 'ur-PK', fil: 'fil-PH' };
-    return (map[lang] || 'en-US') + '-u-nu-' + NUMERALS;
+    return (map[lang] || 'en-US') + '-u-nu-latn';
   }
 
   function resolve(obj, path) {
@@ -106,38 +93,6 @@
       return d.toDateString();
     }
   }
-  /* ---------- digit sweep: static copy + any render path ---------- */
-  const SKIP_NODES = /^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE|PRE|SVG)$/;
-  function localizeDigits(root) {
-    if (NUMERALS !== 'arab') return;
-    const el = root || document.body;
-    if (!el) return;
-    const doc = el.ownerDocument || document;
-    const walker = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
-      acceptNode(node) {
-        const p = node.parentNode;
-        if (!p || SKIP_NODES.test(p.nodeName) || (p.closest && p.closest('[data-latn]'))) return NodeFilter.FILTER_REJECT;
-        return /[0-9]/.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
-      }
-    });
-    const hits = [];
-    while (walker.nextNode()) hits.push(walker.currentNode);
-    hits.forEach((n) => { n.nodeValue = toDigits(n.nodeValue); });
-  }
-  let digitsQueued = false;
-  function watchDigits() {
-    if (NUMERALS !== 'arab' || !document.body || window.__mawidDigitsWatched) return;
-    window.__mawidDigitsWatched = true;
-    new MutationObserver(() => {
-      if (digitsQueued) return;
-      digitsQueued = true;
-      requestAnimationFrame(() => { digitsQueued = false; localizeDigits(document.body); });
-    }).observe(document.body, { childList: true, subtree: true, characterData: true });
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => { localizeDigits(document.body); watchDigits(); });
-  } else { localizeDigits(document.body); watchDigits(); }
-
   function formatTime(hhmm) {
     const [h, m] = hhmm.split(':').map(Number);
     const d = new Date();
@@ -226,9 +181,6 @@
     formatMoney,
     formatDate,
     formatTime,
-    num,
-    toDigits,
-    localizeDigits,
     moneyDecimals,
     currencies: CURRENCIES,
     countryCurrency: COUNTRY_CURRENCY,
